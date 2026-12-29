@@ -1,0 +1,18 @@
+name = "mediwebsite-platform"
+main = "src/index.js"
+compatibility_date = "2026-12-30"
+
+[assets]
+directory = "../"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mediwebsite-db"
+database_id = "REPLACE_AFTER_CREATING_DEDICATED_D1_DATABASE"
+
+[vars]
+APP_ENV = "production"
+
+# Set with: npx wrangler secret put SETUP_SECRET
