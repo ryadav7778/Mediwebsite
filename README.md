@@ -31,9 +31,19 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 - Admin and client workspaces redirect unauthenticated visitors to sign-in and support sign-out.
 - GitHub Actions checks syntax of the Worker and browser JavaScript files.
 
+## Pharmacy compliance foundation (UP FSDA direction)
+- Pharmacy profile fields: pharmacy type, drug licence number, licence holder, licensed premises, licence validity, appointed pharmacist, registration number and HTTPS photo URL.
+- Public storefront displays available licence/pharmacist details and the last stock update date.
+- Medicine catalogue edits and batch inventory changes refresh the pharmacy stock update timestamp.
+- Batch inventory stores batch number, quantity, expiry date and optional PTR/PTC; public availability calculations exclude expired batches.
+- PTR/PTC fields are captured per batch for hospital/in-patient pharmacy workflows; confirm the exact applicability for each pharmacy with the relevant Drug Inspector.
+- The pharmacy should publish its website address/QR at the counter and keep stock information updated weekly.
+- This is a software implementation baseline, not a legal-compliance certification. The 24 November 2026 UP Government press release describes the 1 October 2026 FSDA direction; verify the signed order and district-specific instructions before relying on the product for compliance.
+
 ## Limitations before production
 - Cloudflare Worker and database are not deployed; no Supabase project is connected.
 - Password reset, email invitations, audit logs, MFA, login rate limiting and production monitoring remain to be added.
 - Domain/subdomain routing and custom domain verification remain pending.
+- Licence/pharmacist document uploads, document verification workflow, QR-code generation/print view, weekly reminder notifications, audit history, batch edit, and hospital-specific public PTR/PTC presentation remain pending.
 - No patient records should be stored. This product is a pharmacy catalogue/storefront, not an electronic medical record.
 - Do not claim pharmacy regulatory compliance until current requirements are verified from official sources.
