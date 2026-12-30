@@ -16,7 +16,7 @@ test("all four storefront themes are selectable in both admin workspaces and sty
   for (const key of ["classic", "modern", "compact", "neighbourhood"]) {
     assert.match(admin, new RegExp('value="' + key + '"'));
     assert.match(client, new RegExp('value="' + key + '"'));
-    if (key !== "classic") assert.match(css, new RegExp('data-template=["\\\\]??' + key));
+    if (key !== "classic") assert.ok(css.includes('data-template="' + key + '"' ) || css.includes('data-template=' + key));
   }
 });
 
