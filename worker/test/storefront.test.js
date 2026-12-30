@@ -51,6 +51,18 @@ test("self-service signup and pharmacy customer navigation are present", async (
   for (const item of ["Home","Medicines","Categories","About pharmacy","Pharmacist","Stock updates","Contact"]) assert.ok(store.includes(item));
 });
 
+test("CSV and Excel inventory import validates size, rows, batches and existing catalogue matches", async () => {
+  const client = await read("client.js");
+  assert.match(client, /function parseCsvRecords\(source\)/);
+  assert.match(client, /File is larger than 10 MB/);
+  assert.match(client, /Maximum 5,000 data rows per import/);
+  assert.match(client, /Multiple batches for one medicine are supported/);
+  assert.match(client, /Batch already exists; edit it in Batch & expiry instead/);
+  assert.match(client, /Existing medicine — skipped/);
+  assert.match(client, /ptr:row\.ptr===""\?null:Number\(row\.ptr\)/);
+  assert.match(client, /medicineIds=new Map\(data\.items\.map/);
+});
+
 test("sample demo clearly labels its catalogue as illustrative and not for online ordering", async () => {
   const demo = await read("demo.html");
   assert.ok(demo.includes("store.html?design=classic"));
