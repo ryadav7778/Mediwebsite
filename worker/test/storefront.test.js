@@ -32,7 +32,19 @@ test("pharmacy previews and QR codes use the dedicated storefront page", async (
   assert.match(app, /const preview=/);
 });
 
-test("self-service signup and pharmacy customer navigation are present", async () => {\n  const signup = await read("signup.html");\n  const js = await read("signup.js");\n  const worker = await read("worker/src/index.js");\n  assert.match(signup, /Admin email \/ username/);\n  assert.match(signup, /Create admin account/);\n  assert.match(js, /\/api\/signup/);\n  assert.match(worker, /p===\"\/api\/signup\"/);\n  const store = await read("store.html");\n  for (const item of ["Home","Medicines","Categories","About pharmacy","Pharmacist","Stock updates","Contact"]) assert.ok(store.includes(item));\n});\n\ntest("sample demo clearly labels its catalogue as illustrative and not for online ordering", async () => {
+test("self-service signup and pharmacy customer navigation are present", async () => {
+  const signup = await read("signup.html");
+  const js = await read("signup.js");
+  const worker = await read("worker/src/index.js");
+  assert.match(signup, /Admin email \/ username/);
+  assert.match(signup, /Create admin account/);
+  assert.match(js, /\/api\/signup/);
+  assert.match(worker, /p===\"\/api\/signup\"/);
+  const store = await read("store.html");
+  for (const item of ["Home","Medicines","Categories","About pharmacy","Pharmacist","Stock updates","Contact"]) assert.ok(store.includes(item));
+});
+
+test("sample demo clearly labels its catalogue as illustrative and not for online ordering", async () => {
   const demo = await read("demo.html");
   assert.ok(demo.includes("store.html?design=classic"));
   assert.match(demo, /Explore pharmacy website designs/);
