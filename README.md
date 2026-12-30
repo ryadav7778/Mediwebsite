@@ -43,7 +43,7 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 ## Limitations before production
 - Cloudflare Worker and database are not deployed; no Supabase project is connected.
 - Password reset, email invitations, MFA and production monitoring remain to be added. Repeated sign-in attempts are throttled per email/IP pair in a rolling 15-minute window.
-- Domain/subdomain routing and custom domain verification remain pending.
+- Subscription management supports Free, Starter, Growth and Pro plan assignment, trial/active/past-due/cancelled status and renewal dates. Medicine and batch quotas are enforced by the API. Payment gateway checkout, invoices and automated renewals remain pending.\n- Domain/subdomain routing and custom domain verification remain pending.
 - Pharmacy document submission and Super Admin verification queue are implemented using HTTPS document links. Direct file upload/storage still requires the dedicated storage connection.
 - Pharmacy website QR-code generation and counter print view are implemented.
 - Batch editing is implemented. Public PTR/PTC is displayed for configured hospital/in-patient pharmacies when batch values are present.
