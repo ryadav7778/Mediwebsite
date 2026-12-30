@@ -29,7 +29,38 @@ $("#documentForm").addEventListener("submit",async e=>{e.preventDefault();try{if
 $("#cancelBatchEdit").addEventListener("click",()=>{$("#batchForm").reset();$("#batchSubmit").textContent="Add batch";$("#cancelBatchEdit").hidden=true});
 
 function renderPharmacyQr(){const box=$("#pharmacyQr"),urlBox=$("#qrUrl");if(!box||!urlBox)return;const url=customDomainUrl?new URL("https://"+customDomainUrl):new URL("/store.html",location.origin);if(!customDomainUrl)url.searchParams.set("pharmacy",publicSlug);urlBox.textContent=url.href;$("#qrPharmacyName").textContent=data.profile.name||"Pharmacy website";const contact=$("#qrContactDetails");if(contact)contact.textContent=[data.profile.phone,data.profile.address,data.profile.city].filter(Boolean).join(" · ")||"Add your phone number and licensed premises address in Store profile.";box.replaceChildren();if(typeof QRCode==="undefined"){box.textContent="QR library could not load. Check your internet connection and reload.";return}new QRCode(box,{text:url.href,width:400,height:400,colorDark:"#17353b",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}
-$("#downloadQr")?.addEventListener("click",()=>{const qr=$("#pharmacyQr"),canvas=qr?.querySelector("canvas"),img=qr?.querySelector("img"),source=canvas?canvas.toDataURL("image/png"):img?.src;if(!source){$("#qrMessage").textContent="QR image is not ready yet.";return}const a=document.createElement("a");a.href=source;a.download=(publicSlug||"pharmacy")+"-website-qr.png";a.click();$("#qrMessage").textContent="QR image download started."});
+$("#downloadQr")?.addEventListener("click",()=>{
+  const qr=$("#pharmacyQr"),sourceCanvas=qr?.querySelector("canvas"),sourceImg=qr?.querySelector("img");
+  if(!sourceCanvas&&!sourceImg){$("#qrMessage").textContent="QR image is not ready yet.";return}
+  const output=document.createElement("canvas"),ctx=output.getContext("2d");
+  output.width=1200;output.height=1500;
+  const p=data.profile||{},name=p.name||"Pharmacy website";
+  const phone=p.phone||"Not provided",address=[p.address,p.city].filter(Boolean).join(", ")||"Address not provided";
+  const lines=[["Phone",phone],["Address",address],["Drug licence",p.licenceNumber||"Not provided"],["Pharmacist",p.pharmacist||"Not provided"]];
+  ctx.fillStyle="#f4faf8";ctx.fillRect(0,0,1200,1500);
+  ctx.fillStyle="#0b766b";ctx.fillRect(0,0,1200,250);
+  ctx.textAlign="center";ctx.fillStyle="#ffffff";ctx.font="bold 58px Arial";ctx.fillText(name,600,105,1080);
+  ctx.font="28px Arial";ctx.fillText("PHARMACY WEBSITE & MEDICINE CATALOGUE",600,165);
+  ctx.fillStyle="#ffffff";ctx.strokeStyle="#dce9e5";ctx.lineWidth=3;
+  ctx.beginPath();ctx.roundRect(90,300,1020,1040,30);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#17353b";ctx.font="bold 34px Arial";ctx.fillText("SCAN TO VISIT OUR WEBSITE",600,370);
+  const qrSize=570,qrX=(1200-qrSize)/2,qrY=415;
+  if(sourceCanvas)ctx.drawImage(sourceCanvas,qrX,qrY,qrSize,qrSize);else{
+    const draw=()=>{ctx.drawImage(sourceImg,qrX,qrY,qrSize,qrSize);finish()};
+    if(sourceImg.complete)draw();else{sourceImg.onload=draw;$("#qrMessage").textContent="Preparing branded QR image…";return}
+  }
+  function finish(){
+    ctx.textAlign="left";ctx.fillStyle="#17353b";ctx.font="bold 27px Arial";
+    let y=1050;
+    lines.forEach(([label,value])=>{ctx.fillStyle="#667875";ctx.font="bold 22px Arial";ctx.fillText(label.toUpperCase(),155,y);ctx.fillStyle="#17353b";ctx.font="26px Arial";ctx.fillText(String(value),390,y,650);y+=62});
+    ctx.textAlign="center";ctx.fillStyle="#0b766b";ctx.font="bold 23px Arial";
+    const url=$("#qrUrl")?.textContent||"";ctx.fillText(url,600,1340,930);
+    ctx.fillStyle="#7a8985";ctx.font="19px Arial";ctx.fillText("Please contact the pharmacy to confirm medicine availability.",600,1390);
+    const a=document.createElement("a");a.href=output.toDataURL("image/png");a.download=(publicSlug||"pharmacy")+"-website-qr-details.png";a.click();
+    $("#qrMessage").textContent="Branded QR image with pharmacy details downloaded.";
+  }
+  if(sourceCanvas)finish();
+});
 $("#printQr").addEventListener("click",()=>{const qr=$("#pharmacyQr");if(!qr?.querySelector("canvas, img")){$("#qrMessage").textContent="QR code is not ready yet.";return}const cleanup=()=>document.body.classList.remove("print-pharmacy-qr");window.addEventListener("afterprint",cleanup,{once:true});document.body.classList.add("print-pharmacy-qr");requestAnimationFrame(()=>window.print())});
 $("#copyQrUrl").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#qrUrl").textContent);$("#qrMessage").textContent="Website link copied."}catch{$("#qrMessage").textContent="Copy unavailable. Select the link above and copy it manually."}});
 
