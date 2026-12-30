@@ -5,23 +5,36 @@ on:
   workflow_dispatch:
 jobs:
   backup:
-    if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && secrets.MEDIWEBSITE_BACKUP_BUCKET != '' }}
     runs-on: ubuntu-latest
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      MEDIWEBSITE_BACKUP_BUCKET: ${{ secrets.MEDIWEBSITE_BACKUP_BUCKET }}
     steps:
+      - name: Check backup configuration
+        id: config
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BACKUP_BUCKET: ${{ secrets.MEDIWEBSITE_BACKUP_BUCKET }}
+        run: |
+          if [[ -n "$CF_TOKEN" && -n "$CF_ACCOUNT" && -n "$BACKUP_BUCKET" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.config.outputs.ready == 'true'
       - uses: actions/setup-node@v4
+        if: steps.config.outputs.ready == 'true'
         with:
           node-version: 22
       - name: Install Wrangler
+        if: steps.config.outputs.ready == 'true'
         run: npm install --global wrangler
       - name: Export, upload and verify D1 backup
+        if: steps.config.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MEDIWEBSITE_BACKUP_BUCKET: ${{ secrets.MEDIWEBSITE_BACKUP_BUCKET }}
         run: bash worker/scripts/backup-d1.sh
-  configuration-required:
-    if: ${{ secrets.CLOUDFLARE_API_TOKEN == '' || secrets.CLOUDFLARE_ACCOUNT_ID == '' || secrets.MEDIWEBSITE_BACKUP_BUCKET == '' }}
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "Backup skipped. Configure CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and MEDIWEBSITE_BACKUP_BUCKET after the dedicated MediWebsite Cloudflare resources are ready."
+      - name: Explain skipped backup
+        if: steps.config.outputs.ready != 'true'
+        run: echo "Backup skipped. Dedicated MediWebsite Cloudflare D1/R2 resources and required repository secrets are not configured yet."
