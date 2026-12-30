@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = path => readFile(new URL("../../" + path, import.meta.url), "utf8");
+
+test("dedicated live storefront contains every DOM target used by app.js", async () => {
+  const [html, app] = await Promise.all([read("store.html"), read("app.js")]);
+  const ids = [...app.matchAll(/querySelector\("#([^"]+)"\)/g)].map(match => match[1]);
+  for (const id of new Set(ids)) assert.match(html, new RegExp('id="' + id + '"'), "missing storefront element #" + id);
+  assert.match(html, /<script src="app\.js"><\/script>/);
+});
+
+test("all four storefront themes are selectable in both admin workspaces and styled publicly", async () => {
+  const [admin, client, css] = await Promise.all([read("admin.html"), read("client.html"), read("store.css")]);
+  for (const key of ["classic", "modern", "compact", "neighbourhood"]) {
+    assert.match(admin, new RegExp('value="' + key + '"'));
+    assert.match(client, new RegExp('value="' + key + '"'));
+    if (key !== "classic") assert.match(css, new RegExp('data-template=' + key));
+  }
+});
+
+test("pharmacy previews and QR codes use the dedicated storefront page", async () => {
+  const [adminJs, clientJs, store] = await Promise.all([read("admin.js"), read("client.js"), read("store.html")]);
+  assert.match(adminJs, /store\.html\?pharmacy=/);
+  assert.match(clientJs, /new URL\("\/store\.html",location\.origin\)/);
+  assert.match(store, /id="complianceDetails"/);
+  assert.match(store, /id="storeActions"/);
+});
+
+test("sample demo clearly labels its catalogue as illustrative and not for online ordering", async () => {
+  const demo = await read("demo.html");
+  assert.match(demo, /Illustrative demo/);
+  assert.match(demo, /not a live pharmacy/);
+  assert.doesNotMatch(demo, /Add to cart|Checkout|Place order/i);
+});
