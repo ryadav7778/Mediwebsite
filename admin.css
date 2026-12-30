@@ -2,3 +2,16 @@
 #verification input{max-width:160px;padding:7px;border:1px solid #e4ece9;border-radius:6px;font:10px 'DM Sans';margin-right:5px}#verification a{color:var(--teal)}
 
 #auditRows td{white-space:normal}
+
+
+/* Super Admin dashboard layout and form consistency */
+[hidden]{display:none!important}
+.button.secondary{background:#f2f7f5;color:#23665d;border:1px solid var(--line)}
+.button:disabled,.action:disabled{opacity:.55;cursor:not-allowed}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 22px;align-items:end}
+.formgrid label{display:block;min-width:0;color:#526560;font-size:11px;font-weight:700}
+.formgrid input,.formgrid select{display:block;width:100%;margin-top:7px;padding:11px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:12px 'DM Sans',sans-serif}
+.formgrid span[role=status]{align-self:center;color:var(--teal);font-size:11px}
+#accountSecurity{margin-top:20px}
+#accountSecurity .formgrid{max-width:760px}
+@media(max-width:620px){.formgrid{grid-template-columns:1fr}}
