@@ -61,7 +61,7 @@ test("sample demo clearly labels its catalogue as illustrative and not for onlin
   assert.match(store, /id="demoCertificate"/);
   assert.match(store, /id="demoPharmacistPhoto"/);
   assert.match(await read("app.js"), /Sample pack/);
-  assert.match(await read("app.js"), /images\\.unsplash\\.com/);
+  assert.ok((await read("app.js")).includes("https://images.unsplash.com"));
   assert.match(await read("store.css"), /\.certificate-sheet/);
   assert.match(await read("demo.html"), /Open Classic preview/);
   assert.match(await read("demo.html"), /Open Modern preview/);
