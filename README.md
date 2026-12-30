@@ -42,7 +42,7 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 
 ## Limitations before production
 - Cloudflare Worker and database are not deployed; no Supabase project is connected.
-- Password reset, email invitations, MFA, login rate limiting and production monitoring remain to be added.
+- Password reset, email invitations, MFA and production monitoring remain to be added. Repeated sign-in attempts are throttled per email/IP pair in a rolling 15-minute window.
 - Domain/subdomain routing and custom domain verification remain pending.
 - Pharmacy document submission and Super Admin verification queue are implemented using HTTPS document links. Direct file upload/storage still requires the dedicated storage connection.
 - Pharmacy website QR-code generation and counter print view are implemented.
