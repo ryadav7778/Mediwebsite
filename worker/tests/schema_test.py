@@ -36,6 +36,7 @@ class MediWebsiteSchemaTests(unittest.TestCase):
             "pharmacy_documents", "audit_logs", "tenant_subscriptions",
             "subscription_payments", "tenant_domains", "login_attempts", "subscription_receipts",
             "password_reset_tokens", "email_outbox", "notification_logs",
+            "ops_alerts", "platform_backups",
         ):
             self.assertIn(table, names)
 
