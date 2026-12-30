@@ -20,8 +20,8 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 4. Deploy the Worker only after confirming its name is unique and its asset routing is correct.
 5. Create a dedicated private R2 bucket (do not reuse another product bucket), uncomment the `DOCUMENTS` R2 binding in worker/wrangler.toml and set its actual bucket name. The Worker never exposes public R2 URLs; file reads go through authenticated API routes.
 6. Set SETUP_SECRET using Wrangler secrets.
-7. Call POST /api/setup with setupSecret, email and a password of at least 12 characters to create the first Super Admin. Setup refuses to run once a Super Admin exists.
-8. Open auth.html to sign in.
+7. Open `https://<your-worker-host>/setup.html`, enter the configured `SETUP_SECRET`, the platform email and a password of at least 12 characters to create the first Super Admin. The page calls `POST /api/setup`; setup refuses to run once a Super Admin exists. Do not share the setup secret or password.
+8. Open `auth.html` to sign in.
 
 ## Implemented API foundation
 - PBKDF2-SHA-256 password hashes with per-user random salts.
