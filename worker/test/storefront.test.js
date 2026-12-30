@@ -52,7 +52,12 @@ test("sample demo clearly labels its catalogue as illustrative and not for onlin
   const store = await read("store.html");
   assert.match(store, /Medicine availability/);
   assert.match(store, /Pharmacy information/);
-  assert.match(store, /id="pharmacistName"/);\n  for (const id of ["contactPhone","contactEmail","contactAddress","contactHours","hoursValue","footerPhone","footerEmail","footerAddress","footerHours","footerCopyrightName"]) assert.match(store, new RegExp(`id="${id}"`));\n  assert.match(store, /class="footer-main"/);\n  assert.match(store, /id="hours"/);\n  assert.match(await read("app.js"), /function renderContactDetails/);\n  assert.match(await read("store.css"), /\.footer-main/);
+  assert.match(store, /id="pharmacistName"/);
+  for (const id of ["contactPhone","contactEmail","contactAddress","contactHours","hoursValue","footerPhone","footerEmail","footerAddress","footerHours","footerCopyrightName"]) assert.match(store, new RegExp(`id="${id}"`));
+  assert.match(store, /class="footer-main"/);
+  assert.match(store, /id="hours"/);
+  assert.match(await read("app.js"), /function renderContactDetails/);
+  assert.match(await read("store.css"), /\.footer-main/);
   assert.match(store, /id="demoCertificate"/);
   assert.match(store, /id="demoPharmacistPhoto"/);
   assert.match(await read("app.js"), /Sample pack/);
