@@ -13,3 +13,30 @@ body[data-template="compact"] .store input{padding:9px;border-radius:5px}
 
 /* Customer-facing pharmacy contact and information actions */
 .store-actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.store-actions[hidden],.store-about[hidden]{display:none}.store-action{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:9px;text-decoration:none;font-size:11px;font-weight:700;border:1px solid #dceae5}.store-action.call{background:#087c70;color:#fff;border-color:#087c70}.store-action.whatsapp{background:#eaf7ef;color:#176b3c}.store-action.directions{background:#f4f7f6;color:#294d49}.store-about{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}.store-about h3{font:700 13px Manrope;margin:0 0 6px}.store-about p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+
+/* MediWebsite SaaS landing sections */
+.phone-detail{font-size:9px;line-height:1.9;color:#58736a;background:#f3f8f5;border-radius:8px;padding:9px}
+.how,.designs,.faq{padding:70px 24px;background:#fff}
+.how>div:first-child,.designs>div:first-child{max-width:650px}
+.how h2,.designs h2,.faq h2{font:800 34px Manrope;letter-spacing:-1.2px;margin:12px 0}
+.how p,.designs p,.faq p{color:var(--muted);font-size:12px;line-height:1.7}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.steps article{display:flex;gap:13px;border:1px solid var(--line);border-radius:13px;padding:17px}
+.steps article>b{font:800 19px Manrope;color:var(--teal)}
+.steps h3,.faq h3{font:700 13px Manrope;margin:0 0 7px}
+.steps p{margin:0}
+.design-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.design-card{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+.design-card h3{font:700 14px Manrope;margin:13px 4px 0}
+.design-card>p{margin:4px}
+.design-preview{height:150px;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:13px;background:#eff7f3;color:#173b37}
+.design-preview b{font:800 12px Manrope}.design-preview span{font-size:10px;color:#5e7770}.design-preview i{font-style:normal;background:#fff;border:1px solid #dce9e3;border-radius:7px;padding:11px;font-size:9px;margin-top:auto}
+.design-card.modern .design-preview{background:linear-gradient(140deg,#d8f1e8,#a9ded0)}
+.design-card.compact .design-preview{background:#f5f7f6;border:1px solid #e4e9e7;border-radius:5px;padding:12px;gap:8px}
+.design-card.neighbourhood .design-preview{background:#fff1d9;color:#63431c}.design-card.neighbourhood .design-preview i{border-color:#f0d9ae}
+.demo-checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 0;color:#55736a;font-size:11px}
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:25px}
+.faq-grid article{border:1px solid var(--line);border-radius:12px;padding:18px}
+.faq-grid p{margin:0}
+@media(max-width:800px){.steps{grid-template-columns:1fr 1fr}.design-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.how,.designs,.faq{padding:52px 20px}.steps,.faq-grid{grid-template-columns:1fr}.demo-checks{grid-template-columns:1fr}.design-preview{height:130px}}
