@@ -57,3 +57,4 @@ body[data-template="neighbourhood"] .hero h1{font-family:Georgia,serif;letter-sp
 body[data-template="neighbourhood"] .category-visual{border-radius:22px 6px 22px 6px}
 body[data-template="classic"] .hero{background:linear-gradient(115deg,#effaf3,#d8eee2)}
 body[data-template="classic"] .hero-art{border-radius:28px}
+\n.stock-update-section{margin:0 28px 65px;padding:26px 30px;border-radius:18px;background:linear-gradient(115deg,#e4f4eb,#edf4ff);display:flex;align-items:center;justify-content:space-between;gap:20px}.stock-update-section h2{font:800 25px Manrope;margin:8px 0}.stock-update-section p{color:var(--muted);font-size:12px;max-width:650px}.stock-update-section .stock-date{font-weight:700;color:var(--accent)}@media(max-width:600px){.stock-update-section{margin:0 18px 45px;padding:20px;display:block}.top nav{overflow-x:auto;white-space:nowrap;max-width:65vw}.top nav a{font-size:10px}}
