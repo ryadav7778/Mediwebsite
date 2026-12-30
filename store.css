@@ -212,3 +212,9 @@ footer{padding-left:clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px)}
  .pharmacist-card{align-items:flex-start;padding:14px}
  .pharmacist-card .demo-pharmacist-photo{width:62px;height:70px;flex-basis:62px}
 }
+
+
+/* Full-bleed pharmacy footer background across the viewport. */
+.site-footer{position:relative;left:50%;right:50%;width:100vw!important;max-width:100vw!important;margin-left:-50vw!important;margin-right:-50vw!important;box-sizing:border-box;}
+.site-footer .footer-main,.site-footer .footer-bottom{width:min(1124px,calc(100% - 56px));max-width:1124px;margin-left:auto;margin-right:auto;}
+@media(max-width:560px){.site-footer .footer-main,.site-footer .footer-bottom{width:calc(100% - 32px)}}
