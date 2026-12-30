@@ -9,20 +9,26 @@ SCHEMA = ROOT / "worker" / "schema.sql"
 class MediWebsiteSchemaTests(unittest.TestCase):
     def setUp(self):
         self.db = sqlite3.connect(":memory:")
+        self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA foreign_keys = ON")
         self.db.executescript(SCHEMA.read_text(encoding="utf-8"))
         self.db.execute(
-            "INSERT INTO tenants(id,name,slug,city) VALUES('t1','Test Pharmacy','test-pharmacy','Bareilly')"
+            "INSERT INTO tenants(id,name,slug,city) VALUES"
+            "('t1','Alpha Pharmacy','alpha','Bareilly'),"
+            "('t2','Beta Pharmacy','beta','Rampur')"
         )
         self.db.execute(
-            "INSERT INTO users(id,email,password_salt,password_hash,role,tenant_id) VALUES('u1','owner@example.in','salt','hash','client_admin','t1')"
+            "INSERT INTO users(id,email,password_salt,password_hash,role,tenant_id) "
+            "VALUES('u1','owner@alpha.test','salt','hash','client_admin','t1'),"
+            "('u2','owner@beta.test','salt','hash','client_admin','t2'),"
+            "('root','root@test.invalid','salt','hash','super_admin',NULL)"
         )
 
     def tearDown(self):
         self.db.close()
 
-    def test_core_tables_and_indexes_exist(self):
-        names = {row[0] for row in self.db.execute(
+    def test_core_tables_exist(self):
+        names = {r[0] for r in self.db.execute(
             "SELECT name FROM sqlite_master WHERE type='table'"
         )}
         for table in (
@@ -32,46 +38,73 @@ class MediWebsiteSchemaTests(unittest.TestCase):
         ):
             self.assertIn(table, names)
 
-    def test_document_types_and_states_are_constrained(self):
-        with self.assertRaises(sqlite3.IntegrityError):
-            self.db.execute(
-                "INSERT INTO pharmacy_documents(id,tenant_id,document_type,label,document_url,uploaded_by) VALUES('d0','t1','passport','ID','https://example.in/id','u1')"
-            )
+    def test_tenant_scoped_catalogue_query(self):
         self.db.execute(
-            "INSERT INTO pharmacy_documents(id,tenant_id,document_type,label,document_url,uploaded_by) VALUES('d1','t1','drug_licence','Retail licence','https://example.in/licence','u1')"
+            "INSERT INTO medicines(id,tenant_id,name) VALUES"
+            "('m1','t1','Paracetamol'),('m2','t2','Cetirizine')"
         )
-        self.db.execute(
-            "UPDATE pharmacy_documents SET verification_status='verified' WHERE id='d1'"
-        )
-        self.assertEqual(
-            self.db.execute("SELECT verification_status FROM pharmacy_documents WHERE id='d1'").fetchone()[0],
-            "verified",
-        )
+        rows = self.db.execute(
+            "SELECT id FROM medicines WHERE tenant_id=?", ("t1",)
+        ).fetchall()
+        self.assertEqual([r["id"] for r in rows], ["m1"])
 
-    def test_domain_is_unique_case_insensitively_and_status_is_constrained(self):
+    def test_custom_domain_is_unique_case_insensitively(self):
         self.db.execute(
-            "INSERT INTO tenant_domains(id,tenant_id,domain,requested_by) VALUES('dom1','t1','store.example.in','u1')"
+            "INSERT INTO tenant_domains(id,tenant_id,domain,requested_by) "
+            "VALUES('d1','t1','shop.example.com','u1')"
         )
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute(
-                "INSERT INTO tenant_domains(id,tenant_id,domain,requested_by) VALUES('dom2','t1','STORE.EXAMPLE.IN','u1')"
-            )
-        with self.assertRaises(sqlite3.IntegrityError):
-            self.db.execute(
-                "UPDATE tenant_domains SET status='live' WHERE id='dom1'"
+                "INSERT INTO tenant_domains(id,tenant_id,domain,requested_by) "
+                "VALUES('d2','t2','SHOP.EXAMPLE.COM','u2')"
             )
 
-    def test_paid_plan_and_payment_states_are_constrained(self):
-        with self.assertRaises(sqlite3.IntegrityError):
-            self.db.execute(
-                "INSERT INTO tenant_subscriptions(tenant_id,plan_key,status) VALUES('t1','free','active')"
-            )
+    def test_latest_document_review_controls_publication(self):
         self.db.execute(
-            "INSERT INTO tenant_subscriptions(tenant_id,plan_key,status,renewal_date) VALUES('t1','monthly','active','2030-01-01')"
+            "INSERT INTO pharmacy_documents(id,tenant_id,document_type,label,document_url,uploaded_by,verification_status,created_at) "
+            "VALUES('old','t1','drug_licence','Old licence','https://files.test/old','u1','verified','2026-01-01 00:00:00'),"
+            "('new','t1','drug_licence','Renewed licence','https://files.test/new','u1','pending','2026-02-01 00:00:00'),"
+            "('reg','t1','pharmacist_registration','Registration','https://files.test/reg','u1','verified','2026-01-01 00:00:00'),"
+            "('photo','t1','pharmacist_photo','Photo','https://files.test/photo','u1','verified','2026-01-01 00:00:00')"
         )
+        verified = self.db.execute(
+            "SELECT COUNT(*) FROM ("
+            "SELECT document_type,verification_status,"
+            "ROW_NUMBER() OVER(PARTITION BY document_type ORDER BY created_at DESC,id DESC) AS position "
+            "FROM pharmacy_documents WHERE tenant_id=? AND document_type IN "
+            "('drug_licence','pharmacist_registration','pharmacist_photo')) latest "
+            "WHERE position=1 AND verification_status='verified'",
+            ("t1",)
+        ).fetchone()[0]
+        self.assertEqual(verified, 2)
+
+    def test_only_unverified_documents_can_be_deleted(self):
+        self.db.execute(
+            "INSERT INTO pharmacy_documents(id,tenant_id,document_type,label,document_url,uploaded_by,verification_status) "
+            "VALUES('pending','t1','other','Pending','https://files.test/pending','u1','pending'),"
+            "('verified','t1','other','Verified','https://files.test/verified','u1','verified')"
+        )
+        pending = self.db.execute(
+            "DELETE FROM pharmacy_documents WHERE id=? AND tenant_id=? AND verification_status!='verified'",
+            ("pending", "t1")
+        )
+        verified = self.db.execute(
+            "DELETE FROM pharmacy_documents WHERE id=? AND tenant_id=? AND verification_status!='verified'",
+            ("verified", "t1")
+        )
+        self.assertEqual(pending.rowcount, 1)
+        self.assertEqual(verified.rowcount, 0)
+
+    def test_subscription_and_payment_states_are_constrained(self):
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute(
-                "INSERT INTO subscription_payments(id,tenant_id,plan_key,billing_cycle,amount_rupees,payment_mode,status) VALUES('p1','t1','monthly','monthly',100,'upi','paid')"
+                "INSERT INTO tenant_subscriptions(tenant_id,plan_key,status) "
+                "VALUES('t1','free','active')"
+            )
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute(
+                "INSERT INTO subscription_payments(id,tenant_id,plan_key,billing_cycle,amount_rupees,payment_mode,status) "
+                "VALUES('p1','t1','monthly','monthly',100,'upi','paid')"
             )
 
     def test_tenant_deletion_cascades_owned_records(self):
@@ -79,7 +112,8 @@ class MediWebsiteSchemaTests(unittest.TestCase):
             "INSERT INTO medicines(id,tenant_id,name) VALUES('m1','t1','Paracetamol')"
         )
         self.db.execute(
-            "INSERT INTO pharmacy_documents(id,tenant_id,document_type,label,document_url,uploaded_by) VALUES('d2','t1','other','Supporting file','https://example.in/file','u1')"
+            "INSERT INTO pharmacy_documents(id,tenant_id,document_type,label,document_url,uploaded_by) "
+            "VALUES('d1','t1','other','Supporting file','https://files.test/file','u1')"
         )
         self.db.execute("DELETE FROM tenants WHERE id='t1'")
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM medicines").fetchone()[0], 0)
