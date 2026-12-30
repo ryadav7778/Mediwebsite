@@ -67,7 +67,7 @@ test("CSV and Excel inventory import validates size, rows, batches and existing 
 test("CSV parser handles real line endings, quoted commas, escaped quotes and blank rows", async () => {
   const client = await read("client.js");
   const start = client.indexOf("function parseCsvRecords(source){");
-  const end = client.indexOf('\\n$("#csvFile").addEventListener', start);
+  const end = client.indexOf('\n$("#csvFile").addEventListener', start);
   assert.ok(start >= 0 && end > start, "CSV parser source should be present");
   const parseCsvRecords = vm.runInNewContext("(" + client.slice(start, end) + ")");
   assert.deepEqual(JSON.parse(JSON.stringify(parseCsvRecords('name,detail,quantity\\r\\nParacetamol,"500 mg, tablet",10\\r\\n\\r\\n"Cough ""Care""","Bottle",5\\n'))), [
