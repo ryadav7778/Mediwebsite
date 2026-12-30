@@ -51,11 +51,14 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 - Password reset, email invitations, MFA and production monitoring remain to be added. Repeated sign-in attempts are throttled per email/IP pair in a rolling 15-minute window.
 - Subscriptions are paid-only: Monthly and Yearly billing cycles, each with an initial quota of 5,000 unique medicine records and 25,000 batch records. Super Admin can record offline UPI, bank transfer, cash, cheque or other payments; recording a manual payment activates/renews the subscription and creates an audit event. Client Admin demo checkout is test-only and is rejected unless PAYMENT_MODE=demo and APP_ENV is not production. Demo outcomes are stored as test_succeeded/test_failed/test_cancelled and never represent real money collected. No live gateway is connected; production payment verification and webhooks remain pending.
 - Pharmacy custom-domain requests, tenant mapping and Super Admin review are implemented. DNS ownership checks, Cloudflare custom-hostname attachment, wildcard subdomain routing and live HTTPS activation still require the dedicated platform-domain setup.
-- Pharmacy document submission and Super Admin verification queue are implemented using HTTPS document links. Direct file upload/storage still requires the dedicated storage connection.
+- Pharmacy document submission and Super Admin verification queue are implemented using HTTPS document links. Client Admins can remove pending/rejected submissions; verified records are locked. Direct file upload/storage still requires the dedicated storage connection.
 - Public website publication is gated: the pharmacy profile must contain current licence and pharmacist details, the licence must not be expired, stock must have been confirmed within the last 7 days, and the drug licence, pharmacist registration and pharmacist photo documents must all be verified by Super Admin.
 - Pharmacy website QR-code generation and counter print view are implemented.
 - Batch editing is implemented. Public PTR/PTC is displayed for configured hospital/in-patient pharmacies when batch values are present.
 - Tenant-scoped audit history records profile, weekly stock, batch and document actions; Super Admin can review platform-wide events.
+- Super Admin compliance alerts list expired/soon-to-expire licences, overdue weekly stock confirmations and incomplete latest document verifications.
+- Publication checks use the latest submitted document for each required type; an older approved document cannot override a newer pending or rejected replacement.
+- GitHub Actions runs D1 schema and regression tests for tenant isolation, domain uniqueness, latest-document review, deletion rules and subscription/payment constraints.
 - Weekly reminder notifications remain pending.
 - No patient records should be stored. This product is a pharmacy catalogue/storefront, not an electronic medical record.
 - Do not claim pharmacy regulatory compliance until current requirements are verified from official sources.
