@@ -4,3 +4,5 @@
 .qr-layout{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.qr-code{width:220px;min-height:220px;display:grid;place-items:center;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px}.qr-code img,.qr-code canvas{max-width:100%;height:auto}.qr-info{min-width:230px;flex:1}.qr-url{overflow-wrap:anywhere;user-select:all}.qr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}@media print{body.print-pharmacy-qr *{visibility:hidden!important}body.print-pharmacy-qr #website-qr,body.print-pharmacy-qr #website-qr *{visibility:visible!important}body.print-pharmacy-qr #website-qr{position:absolute;left:0;top:0;width:100%;border:0;box-shadow:none}body.print-pharmacy-qr #website-qr .paneltop,body.print-pharmacy-qr #website-qr .qr-info,body.print-pharmacy-qr #website-qr>.note{display:none!important}body.print-pharmacy-qr #website-qr .qr-layout{justify-content:center}body.print-pharmacy-qr #website-qr .qr-code{border:0;width:260px;height:260px}}
 
 #auditRows td{white-space:normal}
+
+/* Neighbourhood storefront theme selection */
