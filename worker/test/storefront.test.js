@@ -42,7 +42,7 @@ test("self-service signup and pharmacy customer navigation are present", async (
   assert.match(signup, /name="planKey"/);
   assert.match(signup, /value="monthly"/);
   assert.match(signup, /value="yearly"/);
-  assert.match(worker, /planKey=\["monthly","yearly"\]/);
+  assert.match(worker, /planKey=clean\(x\?\.planKey,20\)/);\n  assert.match(worker, /Choose a Monthly or Yearly subscription/);
   assert.match(client, /demoForm\.elements\.plan\.value=s\.plan/);
   assert.match(client, /online payment is not enabled yet/);
   assert.match(worker, /p===\"\/api\/signup\"/);
