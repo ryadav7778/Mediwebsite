@@ -27,8 +27,9 @@
   body.print-pharmacy-qr #website-qr>.note{display:none!important}
   body.print-pharmacy-qr #website-qr .qr-layout{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8mm!important;width:100%!important}
   body.print-pharmacy-qr #website-qr #pharmacyQr{display:grid!important;visibility:visible!important;place-items:center!important;width:78mm!important;height:78mm!important;min-height:78mm!important;padding:3mm!important;margin:0 auto!important;border:0!important;background:#fff!important;break-inside:avoid!important}
-  body.print-pharmacy-qr #website-qr #pharmacyQr canvas,
-  body.print-pharmacy-qr #website-qr #pharmacyQr img{display:block!important;visibility:visible!important;width:70mm!important;height:70mm!important;max-width:70mm!important;max-height:70mm!important;object-fit:contain!important}
+  /* qrcodejs creates BOTH a canvas and a hidden img fallback. Printing both stacks two QR codes and makes the text appear over the code. Print only the canvas. */
+  body.print-pharmacy-qr #website-qr #pharmacyQr canvas{display:block!important;visibility:visible!important;width:70mm!important;height:70mm!important;max-width:70mm!important;max-height:70mm!important;object-fit:contain!important}
+  body.print-pharmacy-qr #website-qr #pharmacyQr img{display:none!important;visibility:hidden!important}
   body.print-pharmacy-qr #website-qr .qr-info{display:block!important;visibility:visible!important;flex:none!important;width:100%!important;min-width:0!important;margin:0!important;text-align:center!important}
   body.print-pharmacy-qr #website-qr #qrPharmacyName{display:block!important;font-size:18pt!important;font-weight:700!important;margin:0 0 4mm!important}
   body.print-pharmacy-qr #website-qr #qrContactDetails{display:block!important;font-size:10pt!important;line-height:1.5!important;margin:0 0 3mm!important}
