@@ -52,3 +52,11 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 - Weekly reminder notifications remain pending.
 - No patient records should be stored. This product is a pharmacy catalogue/storefront, not an electronic medical record.
 - Do not claim pharmacy regulatory compliance until current requirements are verified from official sources.
+
+
+## Payment testing and safety
+- The committed Wrangler configuration remains APP_ENV=production and does not enable demo payments by default.
+- To test in a separate non-production Worker environment only, configure APP_ENV=development and PAYMENT_MODE=demo there. Never set these values on the production Worker.
+- The demo flow lets an authenticated Client Admin simulate success, failure and cancellation. A simulated success is recorded as test_succeeded (not manual_paid or a real gateway-paid state); it only activates a subscription inside the explicitly enabled non-production environment.
+- Super Admin manual payment recording is a separate authenticated endpoint. It stores amount, billing cycle, payment method, reference, payment date, notes and recording admin, then activates the paid subscription and writes an audit entry.
+- Live gateway integration, signed webhook verification, GST invoices and automatic recurring collection are not implemented yet.
