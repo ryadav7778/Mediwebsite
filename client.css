@@ -37,3 +37,61 @@
   body.print-pharmacy-qr .sidebar,
   body.print-pharmacy-qr .workspace-footer{display:none!important}
 }
+
+
+/* Account security: keep password fields in a consistent two-column form layout. */
+#accountSecurity .formgrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px 18px;
+  align-items:end;
+  max-width:920px;
+}
+#accountSecurity .formgrid>label{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-width:0;
+  color:var(--ink);
+  font-size:11px;
+  font-weight:700;
+  line-height:1.4;
+}
+#accountSecurity .formgrid input{
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  margin:0;
+  padding:11px 13px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fff;
+  color:var(--ink);
+  font:13px 'DM Sans',sans-serif;
+}
+#accountSecurity .formgrid input:focus{
+  outline:2px solid #b8ded4;
+  outline-offset:1px;
+  border-color:var(--teal);
+}
+#accountSecurity .formgrid label small{
+  color:var(--muted);
+  font-size:10px;
+  font-weight:500;
+}
+#accountSecurity .formgrid button{
+  justify-self:start;
+  min-height:42px;
+  margin:0;
+}
+#accountSecurity #passwordMessage{
+  align-self:center;
+  min-width:0;
+  color:var(--teal);
+  font-size:11px;
+}
+@media(max-width:650px){
+  #accountSecurity .formgrid{grid-template-columns:1fr;gap:13px}
+  #accountSecurity .formgrid button{width:100%}
+}
