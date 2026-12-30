@@ -26,9 +26,9 @@ test("pharmacy previews and QR codes use the dedicated storefront page", async (
   assert.match(clientJs, /new URL\("\/store\.html",location\.origin\)/);
   assert.match(store, /id="complianceDetails"/);
   assert.match(store, /id="storeActions"/);
-  assert.match(app, /preview=1/);
+  assert.match(await read("client.html"), /preview=1/);
   assert.match(app, /credentials:"same-origin"/);
-  assert.match(await read("client.html"), /Preview my website design/);
+  assert.match(await read("client.html"), /Preview my website design/);\n  assert.match(app, /const preview=/);
 });
 
 test("sample demo clearly labels its catalogue as illustrative and not for online ordering", async () => {
