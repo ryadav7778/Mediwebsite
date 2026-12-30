@@ -1,1 +1,1 @@
-{"name":"mediwebsite-worker","private":true,"type":"module","scripts":{"check":"node --check src/index.js && node --check ../app.js && node --check ../admin.js && node --check ../client.js && node --check ../auth.js"}}
+{"name":"mediwebsite-worker","private":true,"type":"module","scripts":{"check":"node --check src/index.js && node --check ../app.js && node --check ../admin.js && node --check ../client.js && node --check ../auth.js && node --test test/*.test.js","test":"node --test test/*.test.js"}}
