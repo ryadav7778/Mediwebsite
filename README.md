@@ -90,9 +90,9 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 
 ## P1 workflows
 - Password recovery uses one-time, hashed reset tokens with a one-hour expiry and revokes existing sessions after a successful reset.
-- Email is queued in the D1 outbox and delivered through the Resend API adapter. Configure Worker secrets `RESEND_API_KEY`, `EMAIL_FROM`, and `APP_BASE_URL` before expecting messages to be delivered. Failed sends retry up to five attempts.
+- Email is queued in the D1 outbox and delivered through the Resend API adapter. Before live email delivery, configure `APP_BASE_URL` in Worker vars with the actual platform URL, and set `RESEND_API_KEY` and `EMAIL_FROM` as Worker secrets (`npx wrangler secret put RESEND_API_KEY --config worker/wrangler.toml` and `npx wrangler secret put EMAIL_FROM --config worker/wrangler.toml`). Failed sends retry up to five attempts, with pending delivery checked every 15 minutes. The platform URL and verified sender domain must be configured before password reset links or notification emails can be delivered.
 - Weekly stock reminders are scheduled for Monday at 09:00 India time (03:30 UTC). A tenant receives at most one reminder per week; the reminder is queued only when stock confirmation is older than six days.
 - Pharmacy creation and document review notifications are queued to the pharmacy admin.
 - Super Admin reports summarize pharmacies, subscription states, recorded payments, document verification, licence alerts and overdue stock.
 - CSV/Excel imports now show row validation and duplicate checks before the user confirms valid rows. Import remains sequential and reports row-level processing errors.
-- For existing databases, apply `worker/migrations/0003_p1_notifications.sql` once after the P0 migration. New databases should apply the latest `worker/schema.sql`.
+- For existing databases, apply `worker/migrations/0003_p1_notifications.sql` once after the P0 migration (`npx wrangler d1 execute mediwebsite-db --remote --file=worker/migrations/0003_p1_notifications.sql --config worker/wrangler.toml`). New databases should apply the latest `worker/schema.sql`.
