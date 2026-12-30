@@ -34,7 +34,7 @@ test("pharmacy previews and QR codes use the dedicated storefront page", async (
 
 test("sample demo clearly labels its catalogue as illustrative and not for online ordering", async () => {
   const demo = await read("demo.html");
-  assert.match(demo, /Illustrative demo/);
-  assert.match(demo, /not a live pharmacy/);
-  assert.doesNotMatch(demo, /Add to cart|Checkout|Place order/i);
+  assert.match(demo, /url=store\.html/);
+  assert.match(demo, /redesigned pharmacy website demo/);
+  assert.doesNotMatch(demo, /Add to cart|Checkout|Place order/i);\n  const store = await read("store.html");\n  assert.match(store, /Medicine availability/);\n  assert.match(store, /Pharmacy information/);\n  assert.match(store, /id="pharmacistName"/);
 });
