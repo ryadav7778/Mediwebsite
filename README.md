@@ -40,6 +40,12 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 - The pharmacy should publish its website address/QR at the counter and keep stock information updated weekly.
 - This is a software implementation baseline, not a legal-compliance certification. The 24 November 2026 UP Government press release describes the 1 October 2026 FSDA direction; verify the signed order and district-specific instructions before relying on the product for compliance.
 
+## Subscription lifecycle and onboarding
+
+- A new pharmacy workspace starts in payment-pending state. The client admin can sign in and complete profile/document onboarding, but medicine and batch changes are locked until a paid subscription is active.
+- Public pharmacy catalogues are served only while both the tenant website is active and its paid subscription has not expired. Expiry is enforced at request time; overdue subscriptions are shown as past due and catalogue editing is blocked until renewal.
+- The Super Admin pharmacy directory distinguishes Live, Payment pending and Inactive workspaces. Manual payments and subscription changes are included in the audit history.
+
 ## Limitations before production
 - Cloudflare Worker and database are not deployed; no Supabase project is connected.
 - Password reset, email invitations, MFA and production monitoring remain to be added. Repeated sign-in attempts are throttled per email/IP pair in a rolling 15-minute window.
