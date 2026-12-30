@@ -15,3 +15,12 @@
 #accountSecurity{margin-top:20px}
 #accountSecurity .formgrid{max-width:760px}
 @media(max-width:620px){.formgrid{grid-template-columns:1fr}}
+
+/* Balanced account security form */
+#accountSecurity .formgrid{max-width:900px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:16px;align-items:end}
+#accountSecurity .formgrid label{width:100%;min-width:0}
+#accountSecurity .formgrid input{height:44px;margin-top:8px}
+#accountSecurity .security-actions{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:2px}
+#accountSecurity .security-actions .button{min-width:180px;min-height:42px}
+#accountSecurity #passwordMessage{min-height:18px}
+@media(max-width:620px){#accountSecurity .formgrid{grid-template-columns:1fr}#accountSecurity .security-actions{grid-column:1}}
