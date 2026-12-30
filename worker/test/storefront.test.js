@@ -21,7 +21,7 @@ test("all four storefront themes are selectable in both admin workspaces and sty
 });
 
 test("pharmacy previews and QR codes use the dedicated storefront page", async () => {
-  const [adminJs, clientJs, store] = await Promise.all([read("admin.js"), read("client.js"), read("store.html")]);
+  const [adminJs, clientJs, store, app] = await Promise.all([read("admin.js"), read("client.js"), read("store.html"), read("app.js")]);
   assert.match(adminJs, /store\.html\?pharmacy=/);
   assert.match(clientJs, /new URL\("\/store\.html",location\.origin\)/);
   assert.match(store, /id="complianceDetails"/);
