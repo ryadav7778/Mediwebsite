@@ -40,5 +40,5 @@ test("sample demo clearly labels its catalogue as illustrative and not for onlin
   const store = await read("store.html");
   assert.match(store, /Medicine availability/);
   assert.match(store, /Pharmacy information/);
-  assert.match(store, /id="pharmacistName"/);
+  assert.match(store, /id="pharmacistName"/);\n  assert.match(await read("demo.html"), /Open Classic preview/);\n  assert.match(await read("demo.html"), /Open Modern preview/);\n  assert.match(await read("demo.html"), /Open Clinic preview/);\n  assert.match(await read("demo.html"), /Open Neighbourhood preview/);\n  assert.match(await read("app.js"), /host.endsWith\("\.workers\.dev"\)/);
 });
