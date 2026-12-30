@@ -87,3 +87,12 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 - Platform subdomains use the `slug.<PLATFORM_DOMAIN>` pattern; set `PLATFORM_DOMAIN` to the actual platform base domain when Cloudflare is configured. The default code fallback is `mediwebsite.in`.
 - A verified custom domain can load the same pharmacy storefront without a query-string slug. The browser page uses `/api/public/site` and the Worker resolves the hostname.
 - Important infrastructure dependency: this code does not create DNS records, validate ownership automatically, or attach Cloudflare custom hostnames/routes. Those steps require the dedicated MediWebsite Cloudflare setup and must be completed before a requested domain can resolve publicly. No other Cloudflare Worker or Pages project should be modified.
+
+## P1 workflows
+- Password recovery uses one-time, hashed reset tokens with a one-hour expiry and revokes existing sessions after a successful reset.
+- Email is queued in the D1 outbox and delivered through the Resend API adapter. Configure Worker secrets `RESEND_API_KEY`, `EMAIL_FROM`, and `APP_BASE_URL` before expecting messages to be delivered. Failed sends retry up to five attempts.
+- Weekly stock reminders are scheduled for Monday at 09:00 India time (03:30 UTC). A tenant receives at most one reminder per week; the reminder is queued only when stock confirmation is older than six days.
+- Pharmacy creation and document review notifications are queued to the pharmacy admin.
+- Super Admin reports summarize pharmacies, subscription states, recorded payments, document verification, licence alerts and overdue stock.
+- CSV/Excel imports now show row validation and duplicate checks before the user confirms valid rows. Import remains sequential and reports row-level processing errors.
+- For existing databases, apply `worker/migrations/0003_p1_notifications.sql` once after the P0 migration. New databases should apply the latest `worker/schema.sql`.
