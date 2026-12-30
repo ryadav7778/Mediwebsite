@@ -35,14 +35,15 @@ test("pharmacy previews and QR codes use the dedicated storefront page", async (
 test("self-service signup and pharmacy customer navigation are present", async () => {
   const signup = await read("signup.html");
   const js = await read("signup.js");
-  const worker = await read("worker/src/index.js");
+  const [worker, client] = await Promise.all([read("worker/src/index.js"), read("client.js")]);
   assert.match(signup, /Admin email \/ username/);
   assert.match(signup, /Create admin account/);
   assert.match(js, /\/api\/signup/);
   assert.match(signup, /name="planKey"/);
   assert.match(signup, /value="monthly"/);
   assert.match(signup, /value="yearly"/);
-  assert.match(worker, /planKey=clean\(x\?\.planKey,20\)/);\n  assert.match(worker, /Choose a Monthly or Yearly subscription/);
+  assert.match(worker, /planKey=clean\(x\?\.planKey,20\)/);
+  assert.match(worker, /Choose a Monthly or Yearly subscription/);
   assert.match(client, /demoForm\.elements\.plan\.value=s\.plan/);
   assert.match(client, /online payment is not enabled yet/);
   assert.match(worker, /p===\"\/api\/signup\"/);
