@@ -155,6 +155,34 @@ class MediWebsiteSchemaTests(unittest.TestCase):
                 "VALUES('n2','t1','weekly_stock_reminder','2026-12-28','owner@alpha.test')"
             )
 
+
+    def test_operational_alerts_are_deduplicated_by_code(self):
+        self.db.execute(
+            "INSERT INTO ops_alerts(id,code,severity,message) "
+            "VALUES('a1','api-internal-error','critical','Unexpected error')"
+        )
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute(
+                "INSERT INTO ops_alerts(id,code,severity,message) "
+                "VALUES('a2','api-internal-error','critical','Repeated error')"
+            )
+
+    def test_backup_records_require_unique_key_and_checksum_status(self):
+        self.db.execute(
+            "INSERT INTO platform_backups(id,backup_key,backup_size,checksum,status) "
+            "VALUES('b1','mediwebsite/d1/one.sql',100,'abc123','verified')"
+        )
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute(
+                "INSERT INTO platform_backups(id,backup_key,backup_size,checksum,status) "
+                "VALUES('b2','mediwebsite/d1/one.sql',100,'abc123','verified')"
+            )
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute(
+                "INSERT INTO platform_backups(id,backup_key,backup_size,checksum,status) "
+                "VALUES('b3','mediwebsite/d1/two.sql',100,'abc123','unknown')"
+            )
+
     def test_tenant_deletion_cascades_owned_records(self):
         self.db.execute(
             "INSERT INTO medicines(id,tenant_id,name) VALUES('m1','t1','Paracetamol')"
