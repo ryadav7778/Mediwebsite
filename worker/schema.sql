@@ -11,3 +11,7 @@ CREATE INDEX IF NOT EXISTS idx_batches_tenant_expiry ON medicine_batches(tenant_
 CREATE TABLE IF NOT EXISTS pharmacy_documents(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,document_type TEXT NOT NULL CHECK(document_type IN ('drug_licence','pharmacist_registration','pharmacist_photo','other')),label TEXT NOT NULL,document_url TEXT NOT NULL,verification_status TEXT NOT NULL DEFAULT 'pending' CHECK(verification_status IN ('pending','verified','rejected')),review_note TEXT DEFAULT '',uploaded_by TEXT NOT NULL REFERENCES users(id),reviewed_by TEXT REFERENCES users(id),created_at TEXT NOT NULL DEFAULT(datetime('now')),reviewed_at TEXT);
 CREATE INDEX IF NOT EXISTS idx_pharmacy_documents_tenant ON pharmacy_documents(tenant_id,created_at);
 CREATE INDEX IF NOT EXISTS idx_pharmacy_documents_status ON pharmacy_documents(verification_status,created_at);
+
+CREATE TABLE IF NOT EXISTS audit_logs(id TEXT PRIMARY KEY,tenant_id TEXT REFERENCES tenants(id) ON DELETE CASCADE,actor_id TEXT NOT NULL REFERENCES users(id),action TEXT NOT NULL,entity_type TEXT NOT NULL,entity_id TEXT,summary TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL DEFAULT(datetime('now')));
+CREATE INDEX IF NOT EXISTS idx_audit_tenant_created ON audit_logs(tenant_id,created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_logs(created_at DESC);
