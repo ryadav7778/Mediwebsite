@@ -8,24 +8,18 @@ function makeEnv(user = null) {
     calls,
     DB: {
       prepare(sql) {
-        return {
-          bind(...args) {
-            calls.push({ sql, args });
-            return {
-              async first() {
-                if (sql.includes("FROM sessions s")) return user;
-                return null;
-              },
-              async all() {
-                if (sql.includes("FROM pharmacy_documents WHERE tenant_id=?")) {
-                  return { results: [{ id: "doc-alpha", tenant_id: "tenant-alpha" }] };
-                }
-                return { results: [] };
-              },
-              async run() { return { meta: { changes: 0 } }; },
-            };
+        const statement = {
+          bind(...args) { calls.push({ sql, args }); return statement; },
+          async first() { if (sql.includes("FROM sessions s")) return user; return null; },
+          async all() {
+            if (sql.includes("FROM pharmacy_documents WHERE tenant_id=?")) {
+              return { results: [{ id: "doc-alpha", tenant_id: "tenant-alpha" }] };
+            }
+            return { results: [] };
           },
+          async run() { return { meta: { changes: 0 } }; },
         };
+        return statement;
       },
     },
   };
