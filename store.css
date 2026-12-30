@@ -177,3 +177,15 @@ body[data-template="neighbourhood"] .mw-demo-banner{background:#fff0d6;border-co
   .mw-demo-actions a{flex:1 1 145px;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.mw-demo-actions a{transition:none}}
+
+
+/* Full-bleed storefront layout: use the available desktop viewport, retain safe mobile gutters. */
+.top,main,footer{width:100%;max-width:none;margin-left:0;margin-right:0}
+.top{padding-left:clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px)}
+.hero{padding-left:clamp(22px,5vw,84px);padding-right:clamp(22px,5vw,84px)}
+.trust-strip{margin-left:clamp(18px,4vw,64px);margin-right:clamp(18px,4vw,64px)}
+.category-section,.catalogue-section,.information-section{padding-left:clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px)}
+.pharmacist-section,.contact-section{margin-left:clamp(18px,4vw,64px);margin-right:clamp(18px,4vw,64px)}
+footer{padding-left:clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px)}
+@media(max-width:800px){.top{padding-left:18px;padding-right:18px}.hero{padding-left:20px;padding-right:20px}.trust-strip{margin-left:18px;margin-right:18px}.category-section,.catalogue-section,.information-section{padding-left:18px;padding-right:18px}.pharmacist-section,.contact-section{margin-left:18px;margin-right:18px}}
+@media(max-width:560px){.top{padding-left:14px;padding-right:14px}.hero{padding-left:18px;padding-right:18px}.trust-strip{margin-left:14px;margin-right:14px}.category-section,.catalogue-section,.information-section{padding-left:14px;padding-right:14px}.pharmacist-section,.contact-section{margin-left:14px;margin-right:14px}footer{padding-left:16px;padding-right:16px}}
