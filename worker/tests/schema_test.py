@@ -34,7 +34,7 @@ class MediWebsiteSchemaTests(unittest.TestCase):
         for table in (
             "tenants", "users", "sessions", "medicines", "medicine_batches",
             "pharmacy_documents", "audit_logs", "tenant_subscriptions",
-            "subscription_payments", "tenant_domains", "login_attempts",
+            "subscription_payments", "tenant_domains", "login_attempts", "subscription_receipts",
         ):
             self.assertIn(table, names)
 
@@ -106,6 +106,14 @@ class MediWebsiteSchemaTests(unittest.TestCase):
                 "INSERT INTO subscription_payments(id,tenant_id,plan_key,billing_cycle,amount_rupees,payment_mode,status) "
                 "VALUES('p1','t1','monthly','monthly',100,'upi','paid')"
             )
+
+    def test_document_storage_metadata_columns_exist(self):
+        columns = {r[1] for r in self.db.execute("PRAGMA table_info(pharmacy_documents)")}
+        self.assertTrue({"storage_key", "content_type", "file_size"}.issubset(columns))
+
+    def test_domain_ownership_challenge_columns_exist(self):
+        columns = {r[1] for r in self.db.execute("PRAGMA table_info(tenant_domains)")}
+        self.assertTrue({"verification_token", "dns_verified_at"}.issubset(columns))
 
     def test_tenant_deletion_cascades_owned_records(self):
         self.db.execute(
