@@ -39,6 +39,10 @@ test("self-service signup and pharmacy customer navigation are present", async (
   assert.match(signup, /Admin email \/ username/);
   assert.match(signup, /Create admin account/);
   assert.match(js, /\/api\/signup/);
+  assert.match(signup, /name="planKey"/);
+  assert.match(signup, /value="monthly"/);
+  assert.match(signup, /value="yearly"/);
+  assert.match(worker, /planKey=\["monthly","yearly"\]/);
   assert.match(worker, /p===\"\/api\/signup\"/);
   const store = await read("store.html");
   for (const item of ["Home","Medicines","Categories","About pharmacy","Pharmacist","Stock updates","Contact"]) assert.ok(store.includes(item));
