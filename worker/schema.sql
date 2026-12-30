@@ -21,3 +21,33 @@ CREATE INDEX IF NOT EXISTS idx_login_attempts_blocked ON login_attempts(blocked_
 
 CREATE TABLE IF NOT EXISTS tenant_subscriptions(tenant_id TEXT PRIMARY KEY REFERENCES tenants(id) ON DELETE CASCADE,plan_key TEXT NOT NULL DEFAULT 'free' CHECK(plan_key IN ('free','starter','growth','pro')),status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('trial','active','past_due','cancelled')),started_at TEXT NOT NULL DEFAULT(datetime('now')),renewal_date TEXT,updated_at TEXT NOT NULL DEFAULT(datetime('now')));
 CREATE INDEX IF NOT EXISTS idx_subscriptions_status ON tenant_subscriptions(status,plan_key);
+
+CREATE TABLE IF NOT EXISTS subscription_plans(
+ id TEXT PRIMARY KEY,
+ name TEXT NOT NULL UNIQUE,
+ monthly_price_paise INTEGER NOT NULL DEFAULT 0 CHECK(monthly_price_paise>=0),
+ yearly_price_paise INTEGER NOT NULL DEFAULT 0 CHECK(yearly_price_paise>=0),
+ pharmacy_limit INTEGER NOT NULL DEFAULT 1 CHECK(pharmacy_limit>0),
+ medicine_limit INTEGER NOT NULL DEFAULT 500 CHECK(medicine_limit>0),
+ features_json TEXT NOT NULL DEFAULT '[]',
+ active INTEGER NOT NULL DEFAULT 1 CHECK(active IN (0,1)),
+ created_at TEXT NOT NULL DEFAULT(datetime('now'))
+);
+INSERT OR IGNORE INTO subscription_plans(id,name,monthly_price_paise,yearly_price_paise,pharmacy_limit,medicine_limit,features_json) VALUES
+ ('starter','Starter',0,0,1,500,'["Single pharmacy website","Medicine catalogue","CSV import","Basic templates"]'),
+ ('growth','Growth',99900,999000,1,5000,'["All Starter features","Batch and expiry tracking","Compliance dashboard","Priority support"]'),
+ ('pro','Professional',199900,1999000,3,20000,'["All Growth features","Multiple pharmacy locations","Custom domain support","Advanced reports"]'),
+ ('enterprise','Enterprise',499900,4999000,25,100000,'["All Professional features","Multi-location controls","Dedicated onboarding","Advanced access controls"]');
+CREATE TABLE IF NOT EXISTS tenant_subscriptions(
+ id TEXT PRIMARY KEY,
+ tenant_id TEXT NOT NULL UNIQUE REFERENCES tenants(id) ON DELETE CASCADE,
+ plan_id TEXT NOT NULL REFERENCES subscription_plans(id),
+ billing_cycle TEXT NOT NULL DEFAULT 'monthly' CHECK(billing_cycle IN ('monthly','yearly')),
+ status TEXT NOT NULL DEFAULT 'trial' CHECK(status IN ('trial','active','past_due','cancelled')),
+ starts_at TEXT NOT NULL DEFAULT(date('now')),
+ renews_at TEXT,
+ notes TEXT NOT NULL DEFAULT '',
+ created_at TEXT NOT NULL DEFAULT(datetime('now')),
+ updated_at TEXT NOT NULL DEFAULT(datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_subscriptions_status ON tenant_subscriptions(status,renews_at);
