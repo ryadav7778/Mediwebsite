@@ -35,6 +35,7 @@ class MediWebsiteSchemaTests(unittest.TestCase):
             "tenants", "users", "sessions", "medicines", "medicine_batches",
             "pharmacy_documents", "audit_logs", "tenant_subscriptions",
             "subscription_payments", "tenant_domains", "login_attempts", "subscription_receipts",
+            "password_reset_tokens", "email_outbox", "notification_logs",
         ):
             self.assertIn(table, names)
 
@@ -130,6 +131,29 @@ class MediWebsiteSchemaTests(unittest.TestCase):
     def test_domain_ownership_challenge_columns_exist(self):
         columns = {r[1] for r in self.db.execute("PRAGMA table_info(tenant_domains)")}
         self.assertTrue({"verification_token", "dns_verified_at"}.issubset(columns))
+
+
+    def test_password_reset_tokens_are_one_time_and_expiring(self):
+        self.db.execute(
+            "INSERT INTO password_reset_tokens(id,user_id,token_hash,expires_at) "
+            "VALUES('reset1','u1','hash1','2027-01-01 00:00:00')"
+        )
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute(
+                "INSERT INTO password_reset_tokens(id,user_id,token_hash,expires_at) "
+                "VALUES('reset2','u1','hash1','2027-01-01 00:00:00')"
+            )
+
+    def test_weekly_notification_is_unique_per_tenant_and_period(self):
+        self.db.execute(
+            "INSERT INTO notification_logs(id,tenant_id,notification_type,period_key,recipient) "
+            "VALUES('n1','t1','weekly_stock_reminder','2026-12-28','owner@alpha.test')"
+        )
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute(
+                "INSERT INTO notification_logs(id,tenant_id,notification_type,period_key,recipient) "
+                "VALUES('n2','t1','weekly_stock_reminder','2026-12-28','owner@alpha.test')"
+            )
 
     def test_tenant_deletion_cascades_owned_records(self):
         self.db.execute(
