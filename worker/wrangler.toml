@@ -15,10 +15,14 @@ database_id = "84a38f94-ee01-4197-af07-59d769208e7f"
 [vars]
 APP_ENV = "production"
 
-# Create a dedicated private R2 bucket, then uncomment and set its real bucket name before deployment:
-# [[r2_buckets]]
-# binding = "DOCUMENTS"
-# bucket_name = "mediwebsite-private-documents"
+[[r2_buckets]]
+binding = "DOCUMENTS"
+bucket_name = "mediwebsite-private-documents"
+
+[[r2_buckets]]
+binding = "BACKUPS"
+bucket_name = "mediwebsite-backups"
+
 # Set with: npx wrangler secret put SETUP_SECRET
 
 [triggers]
