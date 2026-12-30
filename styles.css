@@ -51,3 +51,29 @@ body[data-template="neighbourhood"] .medicine{background:#fff5e5;border:1px soli
 body[data-template="neighbourhood"] .store input{border-color:#e9d3b1;background:#fffdf8}
 body[data-template="neighbourhood"] .store-action.call{background:#9a5a16;border-color:#9a5a16}
 body[data-template="neighbourhood"] .compliance-details{background:#fff5e5;border-color:#efd9b5}
+
+
+/* Print only the pharmacy counter QR card: never print the full workspace. */
+@page{size:A4 portrait;margin:14mm}
+@media print{
+  html,body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
+  body.print-pharmacy-qr *{visibility:hidden!important}
+  body.print-pharmacy-qr #website-qr,
+  body.print-pharmacy-qr #website-qr *{visibility:visible!important}
+  body.print-pharmacy-qr #website-qr{
+    display:block!important;position:absolute!important;left:0!important;top:0!important;
+    width:100%!important;max-width:none!important;margin:0!important;padding:18mm!important;
+    box-sizing:border-box!important;border:1px solid #dce9e6!important;border-radius:12px!important;
+    box-shadow:none!important;background:#fff!important;break-inside:avoid!important;page-break-inside:avoid!important;
+  }
+  body.print-pharmacy-qr #website-qr .paneltop{margin-bottom:12mm!important}
+  body.print-pharmacy-qr #website-qr .qr-layout{display:flex!important;align-items:center!important;gap:12mm!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  body.print-pharmacy-qr #website-qr .qr-code{width:58mm!important;height:58mm!important;min-width:58mm!important;padding:3mm!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#fff!important}
+  body.print-pharmacy-qr #website-qr .qr-code canvas,
+  body.print-pharmacy-qr #website-qr .qr-code img{display:block!important;width:52mm!important;height:52mm!important;max-width:100%!important;object-fit:contain!important}
+  body.print-pharmacy-qr #website-qr .qr-actions,
+  body.print-pharmacy-qr #website-qr #qrMessage{display:none!important}
+  body.print-pharmacy-qr #website-qr .qr-url{overflow-wrap:anywhere!important}
+  body.print-pharmacy-qr #website-qr .note{font-size:9pt!important}
+  body.print-pharmacy-qr #website-qr{break-after:avoid!important;page-break-after:avoid!important}
+}
