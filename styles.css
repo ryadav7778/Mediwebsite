@@ -40,3 +40,14 @@ body[data-template="compact"] .store input{padding:9px;border-radius:5px}
 .faq-grid p{margin:0}
 @media(max-width:800px){.steps{grid-template-columns:1fr 1fr}.design-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.how,.designs,.faq{padding:52px 20px}.steps,.faq-grid{grid-template-columns:1fr}.demo-checks{grid-template-columns:1fr}.design-preview{height:130px}}
+
+/* Neighbourhood storefront theme */
+body[data-template="neighbourhood"]{--teal:#9a5a16;--ink:#4c351f;--muted:#80694f;--line:#f0dfc4;background:#fffaf1}
+body[data-template="neighbourhood"] .store{background:#fffdf8;border-color:#efd9b5;border-radius:18px;box-shadow:0 16px 40px #75450d12}
+body[data-template="neighbourhood"] .storehead{padding:13px 15px;background:#fff0d6;border-radius:12px}
+body[data-template="neighbourhood"] .storehead b{font:800 16px Manrope;color:#694018}
+body[data-template="neighbourhood"] .storehead span{background:#f9dfb5;color:#835018}
+body[data-template="neighbourhood"] .medicine{background:#fff5e5;border:1px solid #f1dfc2;border-radius:10px;padding:13px}
+body[data-template="neighbourhood"] .store input{border-color:#e9d3b1;background:#fffdf8}
+body[data-template="neighbourhood"] .store-action.call{background:#9a5a16;border-color:#9a5a16}
+body[data-template="neighbourhood"] .compliance-details{background:#fff5e5;border-color:#efd9b5}
