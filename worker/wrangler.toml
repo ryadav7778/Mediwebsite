@@ -15,4 +15,8 @@ database_id = "REPLACE_AFTER_CREATING_DEDICATED_D1_DATABASE"
 [vars]
 APP_ENV = "production"
 
+# Create a dedicated private R2 bucket, then uncomment and set its real bucket name before deployment:
+# [[r2_buckets]]
+# binding = "DOCUMENTS"
+# bucket_name = "mediwebsite-private-documents"
 # Set with: npx wrangler secret put SETUP_SECRET
