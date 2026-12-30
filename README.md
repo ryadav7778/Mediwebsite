@@ -54,7 +54,7 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 - Pharmacy document submission and Super Admin verification queue are implemented using HTTPS document links. Client Admins can remove pending/rejected submissions; verified records are locked. Direct file upload/storage still requires the dedicated storage connection.
 - Public website publication is gated: the pharmacy profile must contain current licence and pharmacist details, the licence must not be expired, stock must have been confirmed within the last 7 days, and the drug licence, pharmacist registration and pharmacist photo documents must all be verified by Super Admin.
 - Pharmacy website QR-code generation and counter print view are implemented.
-- Batch editing is implemented. Public PTR/PTC is displayed for configured hospital/in-patient pharmacies when batch values are present.
+- Batch editing is implemented. Public PTR/PTC is displayed for configured hospital/in-patient pharmacies when batch values are present. Client Admin bulk catalogue/inventory import accepts CSV and Excel (.xlsx/.xls) workbooks using the first worksheet.
 - Tenant-scoped audit history records profile, weekly stock, batch and document actions; Super Admin can review platform-wide events.
 - Super Admin compliance alerts list expired/soon-to-expire licences, overdue weekly stock confirmations and incomplete latest document verifications.
 - Publication checks use the latest submitted document for each required type; an older approved document cannot override a newer pending or rejected replacement.
