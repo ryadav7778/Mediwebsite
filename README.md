@@ -15,12 +15,13 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 
 ## Backend setup (not yet performed)
 1. Create a new dedicated D1 database named mediwebsite-db. Do not reuse another product database.
-2. Apply worker/schema.sql to that database.
+2. For a new database, apply worker/schema.sql. For an existing database created before the P0 workflows, apply worker/migrations/0002_p0_workflows.sql once with `npx wrangler d1 execute mediwebsite-db --remote --file=worker/migrations/0002_p0_workflows.sql --config worker/wrangler.toml`.
 3. Replace the placeholder database_id in worker/wrangler.toml.
 4. Deploy the Worker only after confirming its name is unique and its asset routing is correct.
-5. Set SETUP_SECRET using Wrangler secrets.
-6. Call POST /api/setup with setupSecret, email and a password of at least 12 characters to create the first Super Admin. Setup refuses to run once a Super Admin exists.
-7. Open auth.html to sign in.
+5. Create a dedicated private R2 bucket (do not reuse another product bucket), uncomment the `DOCUMENTS` R2 binding in worker/wrangler.toml and set its actual bucket name. The Worker never exposes public R2 URLs; file reads go through authenticated API routes.
+6. Set SETUP_SECRET using Wrangler secrets.
+7. Call POST /api/setup with setupSecret, email and a password of at least 12 characters to create the first Super Admin. Setup refuses to run once a Super Admin exists.
+8. Open auth.html to sign in.
 
 ## Implemented API foundation
 - PBKDF2-SHA-256 password hashes with per-user random salts.
@@ -59,7 +60,7 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 - Super Admin compliance alerts list expired/soon-to-expire licences, overdue weekly stock confirmations and incomplete latest document verifications.
 - Publication checks use the latest submitted document for each required type; an older approved document cannot override a newer pending or rejected replacement.
 - Where PTR/PTC disclosure is applicable to a hospital/in-patient pharmacy, publication also requires PTR and PTC values for all current positive-stock batches.
-- GitHub Actions runs D1 schema and regression tests for tenant isolation, domain uniqueness, latest-document review, deletion rules and subscription/payment constraints.
+- GitHub Actions runs D1 schema and regression tests for tenant isolation, domain uniqueness, latest-document review, deletion rules, subscription/payment constraints, and authenticated API role/tenant boundaries.
 - Weekly reminder notifications remain pending until the dedicated scheduler and email delivery provider are configured.
 - Batch expiry dates are validated as real calendar dates, not only date-shaped strings. Billing/date helpers have automated regression tests.
 - No patient records should be stored. This product is a pharmacy catalogue/storefront, not an electronic medical record.
