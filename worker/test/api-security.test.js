@@ -96,3 +96,8 @@ test("Client Admin cannot download another tenant's document", async () => {
   }), { DB: env.DB, DOCUMENTS: { async get() { throw new Error("must not read another tenant's object"); } } });
   assert.equal(response.status, 403);
 });
+
+test("Client Admin cannot run Super Admin DNS ownership verification", async () => {
+  const { response } = await request("/api/domains/domain-id/check-dns", client, "POST");
+  assert.equal(response.status, 403);
+});
