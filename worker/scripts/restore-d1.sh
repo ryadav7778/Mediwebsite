@@ -17,5 +17,5 @@ test -n "$EXPECTED" && test "$EXPECTED" = "$ACTUAL" || { echo "Backup checksum m
 echo "Verified backup $BACKUP_KEY. This operation writes into the new remote D1 database: $RESTORE_DATABASE."
 APPLY_FILE=".backups/restore-apply.sql"
 sed -E '/^[[:space:]]*(BEGIN TRANSACTION|COMMIT);[[:space:]]*$/Id' "$FILE" > "$APPLY_FILE"
-npx wrangler d1 execute "$RESTORE_DATABASE" --remote --file "$APPLY_FILE" --config worker/wrangler.toml
+npx wrangler d1 execute "$RESTORE_DATABASE" --remote --yes --file "$APPLY_FILE" --config worker/wrangler.toml
 echo "Restore SQL applied. Verify application data and platform health before reopening traffic."
