@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import vm from "node:vm";
 import { readFile } from "node:fs/promises";
 
 const read = path => readFile(new URL("../../" + path, import.meta.url), "utf8");
@@ -61,6 +62,21 @@ test("CSV and Excel inventory import validates size, rows, batches and existing 
   assert.match(client, /Existing medicine — skipped/);
   assert.match(client, /ptr:row\.ptr===""\?null:Number\(row\.ptr\)/);
   assert.match(client, /medicineIds=new Map\(data\.items\.map/);
+});
+
+test("CSV parser handles real line endings, quoted commas, escaped quotes and blank rows", async () => {
+  const client = await read("client.js");
+  const start = client.indexOf("function parseCsvRecords(source){");
+  const end = client.indexOf('\\n$("#csvFile").addEventListener', start);
+  assert.ok(start >= 0 && end > start, "CSV parser source should be present");
+  const parseCsvRecords = vm.runInNewContext("(" + client.slice(start, end) + ")");
+  assert.deepEqual(JSON.parse(JSON.stringify(parseCsvRecords('name,detail,quantity\\r\\nParacetamol,"500 mg, tablet",10\\r\\n\\r\\n"Cough ""Care""","Bottle",5\\n'))), [
+    ["name", "detail", "quantity"],
+    ["Paracetamol", "500 mg, tablet", "10"],
+    ['Cough "Care"', "Bottle", "5"]
+  ]);
+  assert.throws(() => parseCsvRecords('name,detail\\n"unfinished,field'), /unclosed quoted field/);
+  assert.match(client, /\\.xlsx\?\$\/i/);
 });
 
 test("sample demo clearly labels its catalogue as illustrative and not for online ordering", async () => {
