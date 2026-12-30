@@ -1,5 +1,5 @@
 const API_VERSION="2025-01-01";
-const base=env=>env.CASHFREE_BASE_URL||"https://sandbox.cashfree.com/pg";
+const base=()=>"https://sandbox.cashfree.com/pg";
 export async function cashfreeRequest(env,path,options={}){
  if(!env.CASHFREE_APP_ID||!env.CASHFREE_SECRET_KEY)throw new Error("Cashfree sandbox credentials are not configured.");
  const response=await fetch(base(env)+path,{method:options.method||"GET",headers:{"x-client-id":env.CASHFREE_APP_ID,"x-client-secret":env.CASHFREE_SECRET_KEY,"x-api-version":env.CASHFREE_API_VERSION||API_VERSION,"content-type":"application/json","accept":"application/json"},body:options.body?JSON.stringify(options.body):undefined});
