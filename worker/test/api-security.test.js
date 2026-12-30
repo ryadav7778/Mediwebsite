@@ -116,3 +116,20 @@ test("Client Admin cannot access Super Admin reporting", async () => {
   const { response } = await request("/api/reports/overview", client);
   assert.equal(response.status, 403);
 });
+
+test("Client Admin cannot view platform operations or resolve alerts", async () => {
+  const status = await request("/api/ops/status", client);
+  assert.equal(status.response.status, 403);
+  const alerts = await request("/api/ops/alerts", client);
+  assert.equal(alerts.response.status, 403);
+  const resolve = await request("/api/ops/alerts/33333333-3333-4333-8333-333333333333/resolve", client, "POST");
+  assert.equal(resolve.response.status, 403);
+});
+
+test("Super Admin can read platform health summary", async () => {
+  const { response } = await request("/api/ops/status", root);
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(result.status.database.ok, true);
+  assert.equal(typeof result.status.emailQueue.pending, "number");
+});
