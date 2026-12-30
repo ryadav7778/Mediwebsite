@@ -44,6 +44,9 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 - Cloudflare Worker and database are not deployed; no Supabase project is connected.
 - Password reset, email invitations, audit logs, MFA, login rate limiting and production monitoring remain to be added.
 - Domain/subdomain routing and custom domain verification remain pending.
-- Pharmacy document submission and Super Admin verification queue are implemented using HTTPS document links. Direct file upload/storage still requires the dedicated storage connection.\n- QR-code generation/print view, weekly reminder notifications, audit history, batch edit, and hospital-specific public PTR/PTC presentation remain pending.
+- Pharmacy document submission and Super Admin verification queue are implemented using HTTPS document links. Direct file upload/storage still requires the dedicated storage connection.
+- Pharmacy website QR-code generation and counter print view are implemented.
+- Batch editing is implemented. Public PTR/PTC is displayed for configured hospital/in-patient pharmacies when batch values are present.
+- Weekly reminder notifications and audit history remain pending.
 - No patient records should be stored. This product is a pharmacy catalogue/storefront, not an electronic medical record.
 - Do not claim pharmacy regulatory compliance until current requirements are verified from official sources.
