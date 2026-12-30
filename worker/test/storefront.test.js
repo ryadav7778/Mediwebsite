@@ -43,6 +43,8 @@ test("self-service signup and pharmacy customer navigation are present", async (
   assert.match(signup, /value="monthly"/);
   assert.match(signup, /value="yearly"/);
   assert.match(worker, /planKey=\["monthly","yearly"\]/);
+  assert.match(client, /demoForm\.elements\.plan\.value=s\.plan/);
+  assert.match(client, /online payment is not enabled yet/);
   assert.match(worker, /p===\"\/api\/signup\"/);
   const store = await read("store.html");
   for (const item of ["Home","Medicines","Categories","About pharmacy","Pharmacist","Stock updates","Contact"]) assert.ok(store.includes(item));
