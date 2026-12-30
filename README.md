@@ -58,6 +58,7 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 - Tenant-scoped audit history records profile, weekly stock, batch and document actions; Super Admin can review platform-wide events.
 - Super Admin compliance alerts list expired/soon-to-expire licences, overdue weekly stock confirmations and incomplete latest document verifications.
 - Publication checks use the latest submitted document for each required type; an older approved document cannot override a newer pending or rejected replacement.
+- Where PTR/PTC disclosure is applicable to a hospital/in-patient pharmacy, publication also requires PTR and PTC values for all current positive-stock batches.
 - GitHub Actions runs D1 schema and regression tests for tenant isolation, domain uniqueness, latest-document review, deletion rules and subscription/payment constraints.
 - Weekly reminder notifications remain pending until the dedicated scheduler and email delivery provider are configured.
 - Batch expiry dates are validated as real calendar dates, not only date-shaped strings. Billing/date helpers have automated regression tests.
