@@ -9,29 +9,30 @@
 .workspace-footer a{color:var(--teal);font-weight:700;text-decoration:none}
 .workspace-footer a:hover{text-decoration:underline}
 @media(max-width:600px){.qr-layout{align-items:flex-start;flex-direction:column}.qr-code{width:100%;max-width:260px}.qr-info{min-width:0;width:100%}.qr-actions{width:100%}.workspace-footer{align-items:flex-start;flex-direction:column}}
-/* Dedicated one-page QR print sheet: remove the workspace layout from print flow. */
+/* Dedicated QR-only print layout. Keep every ancestor of the QR visible. */
 @page{size:A4 portrait;margin:12mm}
 @media print{
-  html,body{width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
-  body.print-pharmacy-qr *{display:none!important;visibility:hidden!important}
+  html,body{display:block!important;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
+  body.print-pharmacy-qr *{visibility:hidden!important}
+  body.print-pharmacy-qr main{display:block!important;visibility:visible!important;width:100%!important;margin:0!important;padding:0!important}
+  body.print-pharmacy-qr main>header,
+  body.print-pharmacy-qr main>.notice,
+  body.print-pharmacy-qr main>section:not(#website-qr){display:none!important}
   body.print-pharmacy-qr #website-qr,
-  body.print-pharmacy-qr #website-qr .qr-layout,
-  body.print-pharmacy-qr #website-qr .qr-code,
-  body.print-pharmacy-qr #website-qr .qr-info,
-  body.print-pharmacy-qr #website-qr #qrPharmacyName,
-  body.print-pharmacy-qr #website-qr #qrContactDetails,
-  body.print-pharmacy-qr #website-qr #qrUrl{display:block!important;visibility:visible!important}
-  body.print-pharmacy-qr #website-qr{position:static!important;display:block!important;width:100%!important;min-height:0!important;height:auto!important;margin:0!important;padding:16mm 10mm!important;border:1px solid #dce8e3!important;border-radius:8px!important;background:#fff!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important}
-  body.print-pharmacy-qr #website-qr .qr-layout{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8mm!important;width:100%!important}
-  body.print-pharmacy-qr #website-qr .qr-code{display:grid!important;place-items:center!important;width:78mm!important;height:78mm!important;min-height:78mm!important;padding:3mm!important;margin:0 auto!important;border:0!important;background:#fff!important;break-inside:avoid!important}
-  body.print-pharmacy-qr #website-qr .qr-code canvas,
-  body.print-pharmacy-qr #website-qr .qr-code img{display:block!important;visibility:visible!important;width:70mm!important;height:70mm!important;max-width:70mm!important;max-height:70mm!important;object-fit:contain!important}
-  body.print-pharmacy-qr #website-qr .qr-info{display:block!important;flex:none!important;width:100%!important;min-width:0!important;margin:0!important;text-align:center!important}
-  body.print-pharmacy-qr #website-qr #qrPharmacyName{font-size:18pt!important;font-weight:700!important;margin:0 0 4mm!important}
-  body.print-pharmacy-qr #website-qr #qrContactDetails{font-size:10pt!important;line-height:1.5!important;margin:0 0 3mm!important}
-  body.print-pharmacy-qr #website-qr #qrUrl{font-size:8pt!important;line-height:1.4!important;overflow-wrap:anywhere!important;margin:0!important}
+  body.print-pharmacy-qr #website-qr *{visibility:visible!important}
+  body.print-pharmacy-qr #website-qr{display:block!important;position:static!important;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:14mm 8mm!important;border:1px solid #dce8e3!important;border-radius:8px!important;background:#fff!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important}
   body.print-pharmacy-qr #website-qr .paneltop,
   body.print-pharmacy-qr #website-qr .qr-actions,
   body.print-pharmacy-qr #website-qr #qrMessage,
   body.print-pharmacy-qr #website-qr>.note{display:none!important}
+  body.print-pharmacy-qr #website-qr .qr-layout{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8mm!important;width:100%!important}
+  body.print-pharmacy-qr #website-qr #pharmacyQr{display:grid!important;visibility:visible!important;place-items:center!important;width:78mm!important;height:78mm!important;min-height:78mm!important;padding:3mm!important;margin:0 auto!important;border:0!important;background:#fff!important;break-inside:avoid!important}
+  body.print-pharmacy-qr #website-qr #pharmacyQr canvas,
+  body.print-pharmacy-qr #website-qr #pharmacyQr img{display:block!important;visibility:visible!important;width:70mm!important;height:70mm!important;max-width:70mm!important;max-height:70mm!important;object-fit:contain!important}
+  body.print-pharmacy-qr #website-qr .qr-info{display:block!important;visibility:visible!important;flex:none!important;width:100%!important;min-width:0!important;margin:0!important;text-align:center!important}
+  body.print-pharmacy-qr #website-qr #qrPharmacyName{display:block!important;font-size:18pt!important;font-weight:700!important;margin:0 0 4mm!important}
+  body.print-pharmacy-qr #website-qr #qrContactDetails{display:block!important;font-size:10pt!important;line-height:1.5!important;margin:0 0 3mm!important}
+  body.print-pharmacy-qr #website-qr #qrUrl{display:block!important;font-size:8pt!important;line-height:1.4!important;overflow-wrap:anywhere!important;margin:0!important}
+  body.print-pharmacy-qr .sidebar,
+  body.print-pharmacy-qr .workspace-footer{display:none!important}
 }
