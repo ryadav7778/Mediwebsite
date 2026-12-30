@@ -22,4 +22,4 @@ APP_ENV = "production"
 # Set with: npx wrangler secret put SETUP_SECRET
 
 [triggers]
-crons = ["30 3 * * 1"]
+crons = ["*/15 * * * *", "30 3 * * 1"]
