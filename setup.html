@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087c70">
+<title>MediWebsite | Initial Super Admin setup</title>
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<main class="shell">
+<a class="brand" href="index.html">✚ MediWebsite</a>
+<section class="panel">
+<div class="eyebrow">ONE-TIME PLATFORM INITIALIZATION</div>
+<h1>Create Super Admin</h1>
+<p>Create the first platform administrator account. This setup can succeed only once.</p>
+<form id="setupForm">
+<label>Email address
+<input name="email" type="email" autocomplete="username" required maxlength="254" value="contact@recruzant.com">
+</label>
+<label>Setup secret
+<input name="setupSecret" type="password" autocomplete="off" required>
+</label>
+<label>Create password
+<input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+</label>
+<label>Confirm password
+<input name="confirmPassword" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+</label>
+<button type="submit" id="setupSubmit">Create Super Admin account</button>
+<div id="setupMessage" role="status" aria-live="polite"></div>
+</form>
+<div class="foot">Use the SETUP_SECRET configured for the MediWebsite Worker. The secret and password are sent only to the setup API over HTTPS and are not saved in this page.</div>
+</section>
+<a class="back" href="auth.html">← Back to sign in</a>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>
