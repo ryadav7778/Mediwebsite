@@ -16,5 +16,7 @@ jobs:
         working-directory: worker
       - name: Validate D1 schema SQL
         run: python3 -c "import sqlite3,pathlib; db=sqlite3.connect(':memory:'); db.executescript(pathlib.Path('worker/schema.sql').read_text()); print('D1 schema valid')"
+      - name: Run D1 regression tests
+        run: python3 -m unittest discover -s worker/tests -p '*_test.py' -v
       - name: Run database constraint tests
         run: python3 worker/tests/schema_test.py
