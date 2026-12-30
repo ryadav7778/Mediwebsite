@@ -24,3 +24,10 @@
 #accountSecurity .security-actions .button{min-width:180px;min-height:42px}
 #accountSecurity #passwordMessage{min-height:18px}
 @media(max-width:620px){#accountSecurity .formgrid{grid-template-columns:1fr}#accountSecurity .security-actions{grid-column:1}}
+
+/* Explicit password form grid: two equal fields, full-width action row */
+#accountSecurity form#passwordForm{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:16px 18px!important;max-width:900px!important;align-items:end!important}
+#accountSecurity form#passwordForm>label{display:block!important;width:100%!important;min-width:0!important}
+#accountSecurity form#passwordForm>label>input{display:block!important;width:100%!important;height:44px!important}
+#accountSecurity form#passwordForm>.security-actions{display:flex!important;grid-column:1 / -1!important;width:100%!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important}
+@media(max-width:620px){#accountSecurity form#passwordForm{grid-template-columns:minmax(0,1fr)!important}#accountSecurity form#passwordForm>.security-actions{grid-column:1!important}}
