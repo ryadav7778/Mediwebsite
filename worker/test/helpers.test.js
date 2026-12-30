@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { addBillingMonths, dateOk, PLAN_LIMITS } from "../src/index.js";
+import { addBillingMonths, dateOk, renewalBaseDate, PLAN_LIMITS } from "../src/index.js";
 
 test("dateOk accepts real calendar dates only", () => {
   assert.equal(dateOk("2028-02-29"), true);
