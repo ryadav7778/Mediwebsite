@@ -101,3 +101,18 @@ test("Client Admin cannot run Super Admin DNS ownership verification", async () 
   const { response } = await request("/api/domains/22222222-2222-4222-8222-222222222222/check-dns", client, "POST");
   assert.equal(response.status, 403);
 });
+
+test("password recovery request does not reveal whether an email exists", async () => {
+  const env = makeEnv(null);
+  const response = await worker.fetch(new Request("https://mediwebsite.test/api/password/forgot", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: "unknown@example.test" }),
+  }), env);
+  assert.equal(response.status, 200);
+  assert.match((await response.json()).message, /If an active account matches/);
+});
+
+test("Client Admin cannot access Super Admin reporting", async () => {
+  const { response } = await request("/api/reports/overview", client);
+  assert.equal(response.status, 403);
+});
