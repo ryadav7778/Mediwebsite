@@ -74,12 +74,8 @@ $("#passwordForm")?.addEventListener("submit",async e=>{e.preventDefault();const
   }
   window.addEventListener("hashchange",fromHash);
   window.addEventListener("popstate",fromHash);
-  if("IntersectionObserver" in window){
-    const observer=new IntersectionObserver(entries=>{
-      const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-      if(visible)activate(visible.target.id);
-    },{rootMargin:"-18% 0px -68% 0px",threshold:[0,.1,.25,.5]});
-    sections.forEach(s=>observer.observe(s));
-  }
+  // Keep the selected sidebar item tied to explicit navigation. The previous
+  // IntersectionObserver competed with smooth scrolling and rapidly switched
+  // the active item while the page was moving.
   fromHash();
 })();
