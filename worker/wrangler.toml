@@ -10,7 +10,7 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "mediwebsite-db"
-database_id = "REPLACE_AFTER_CREATING_DEDICATED_D1_DATABASE"
+database_id = "84a38f94-ee01-4197-af07-59d769208e7f"
 
 [vars]
 APP_ENV = "production"
