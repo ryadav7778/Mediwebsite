@@ -5,7 +5,7 @@ const fail=(m,s=400)=>json({error:m},s);
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
 const random=n=>{const b=new Uint8Array(n);crypto.getRandomValues(b);return b};
 const digest=async v=>hex(await crypto.subtle.digest("SHA-256",enc.encode(v)));
-async function hashPassword(password,salt=hex(random(16))){const k=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveBits"]);const b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:210000,hash:"SHA-256"},k,256);return{salt,hash:hex(b)}}
+async function hashPassword(password,salt=hex(random(16))){const k=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveBits"]);const b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:100000,hash:"SHA-256"},k,256);return{salt,hash:hex(b)}}
 async function body(r){try{return await r.json()}catch{return null}}
 const emailOk=v=>typeof v==="string"&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)&&v.length<=254;
 const passwordOk=v=>typeof v==="string"&&v.length>=12&&v.length<=128;
