@@ -111,6 +111,22 @@ class MediWebsiteSchemaTests(unittest.TestCase):
         columns = {r[1] for r in self.db.execute("PRAGMA table_info(pharmacy_documents)")}
         self.assertTrue({"storage_key", "content_type", "file_size"}.issubset(columns))
 
+
+    def test_subscription_receipt_is_one_to_one_with_payment(self):
+        self.db.execute(
+            "INSERT INTO subscription_payments(id,tenant_id,plan_key,billing_cycle,amount_rupees,payment_mode,status,payment_date) "
+            "VALUES('pay1','t1','monthly','monthly',499,'upi','manual_paid','2026-12-30')"
+        )
+        self.db.execute(
+            "INSERT INTO subscription_receipts(id,tenant_id,payment_id,receipt_number,amount_rupees,billing_cycle,payment_mode,payment_date) "
+            "VALUES('r1','t1','pay1','MWR-20261230-0001',499,'monthly','upi','2026-12-30')"
+        )
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute(
+                "INSERT INTO subscription_receipts(id,tenant_id,payment_id,receipt_number,amount_rupees,billing_cycle,payment_mode,payment_date) "
+                "VALUES('r2','t1','pay1','MWR-20261230-0002',499,'monthly','upi','2026-12-30')"
+            )
+
     def test_domain_ownership_challenge_columns_exist(self):
         columns = {r[1] for r in self.db.execute("PRAGMA table_info(tenant_domains)")}
         self.assertTrue({"verification_token", "dns_verified_at"}.issubset(columns))
