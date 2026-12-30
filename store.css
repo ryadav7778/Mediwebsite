@@ -189,3 +189,26 @@ body[data-template="neighbourhood"] .mw-demo-banner{background:#fff0d6;border-co
 footer{padding-left:clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px)}
 @media(max-width:800px){.top{padding-left:18px;padding-right:18px}.hero{padding-left:20px;padding-right:20px}.trust-strip{margin-left:18px;margin-right:18px}.category-section,.catalogue-section,.information-section{padding-left:18px;padding-right:18px}.pharmacist-section,.contact-section{margin-left:18px;margin-right:18px}}
 @media(max-width:560px){.top{padding-left:14px;padding-right:14px}.hero{padding-left:18px;padding-right:18px}.trust-strip{margin-left:14px;margin-right:14px}.category-section,.catalogue-section,.information-section{padding-left:14px;padding-right:14px}.pharmacist-section,.contact-section{margin-left:14px;margin-right:14px}footer{padding-left:16px;padding-right:16px}}
+
+
+/* Balanced demo information sections and complete sample profiles */
+.pharmacist-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);align-items:center;gap:clamp(24px,5vw,72px);min-height:190px}
+.pharmacist-copy{min-width:0}
+.pharmacist-card{width:100%;max-width:620px;min-width:0;justify-self:end;align-items:center}
+.pharmacist-card .demo-pharmacist-photo{width:84px;height:92px;flex:0 0 84px;object-fit:cover}
+.pharmacist-avatar[hidden]{display:none}
+.pharmacist-card>div:last-child{min-width:0}
+.pharmacist-card p{max-width:440px}
+.hours-section{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px)}
+.hours-intro{min-width:0}
+.hours-card{width:100%;min-width:0}
+#stock-updates .stock-date{white-space:normal}
+@media(max-width:800px){
+ .pharmacist-section{grid-template-columns:1fr;gap:18px}
+ .pharmacist-card{justify-self:stretch;max-width:none}
+ .hours-section{grid-template-columns:1fr;gap:16px}
+}
+@media(max-width:560px){
+ .pharmacist-card{align-items:flex-start;padding:14px}
+ .pharmacist-card .demo-pharmacist-photo{width:62px;height:70px;flex-basis:62px}
+}
