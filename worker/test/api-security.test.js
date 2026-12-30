@@ -10,7 +10,7 @@ function makeEnv(user = null) {
       prepare(sql) {
         const statement = {
           bind(...args) { calls.push({ sql, args }); return statement; },
-          async first() { if (sql.includes("FROM sessions s")) return user; return null; },
+          async first() { if (sql.includes("FROM sessions s")) return user; if (sql.includes("SELECT 1 AS ok")) return { ok: 1 }; if (sql.includes("FROM email_outbox")) return { pending: 0, failed: 0, oldest_pending: null }; if (sql.includes("FROM sessions WHERE")) return { expired: 0 }; if (sql.includes("FROM tenants")) return { total: 0 }; return null; },
           async all() {
             if (sql.includes("FROM pharmacy_documents WHERE tenant_id=?")) {
               return { results: [{ id: "doc-alpha", tenant_id: "tenant-alpha" }] };
