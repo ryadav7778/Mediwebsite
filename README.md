@@ -2,8 +2,8 @@
 Lightweight multi-tenant pharmacy website builder.
 
 ## Current repository
-- Marketing and storefront UI: index.html
-- Public pharmacy storefront: index.html?pharmacy=<store-slug>
+- Marketing website: index.html\n- Live pharmacy storefront: store.html with four responsive themes
+- Public pharmacy storefront: store.html?pharmacy=<store-slug> (verified custom domains resolve at `/`)
 - Super Admin workspace: admin.html
 - Pharmacy Client Admin workspace: client.html
 - Sign-in: auth.html
