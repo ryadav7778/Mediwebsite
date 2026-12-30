@@ -8,7 +8,7 @@ KEY="mediwebsite/d1/${STAMP}.sql"
 mkdir -p .backups
 FILE=".backups/${STAMP}.sql"
 CHECKSUM="${FILE}.sha256"
-npx wrangler d1 export mediwebsite-db --remote --output "${FILE}" --config worker/wrangler.toml
+npx wrangler d1 export mediwebsite-db --remote --skip-confirmation --output "${FILE}" --config worker/wrangler.toml
 test -s "$FILE"
 sha256sum "$FILE" | awk '{print $1}' > "$CHECKSUM"
 SIZE="$(wc -c < "$FILE" | tr -d ' ')"
