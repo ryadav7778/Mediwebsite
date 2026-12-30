@@ -18,3 +18,6 @@ CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_logs(created_at DESC);
 
 CREATE TABLE IF NOT EXISTS login_attempts(identity_hash TEXT PRIMARY KEY,attempts INTEGER NOT NULL DEFAULT 0,window_started_at TEXT NOT NULL DEFAULT(datetime('now')),blocked_until TEXT,updated_at TEXT NOT NULL DEFAULT(datetime('now')));
 CREATE INDEX IF NOT EXISTS idx_login_attempts_blocked ON login_attempts(blocked_until);
+
+CREATE TABLE IF NOT EXISTS tenant_subscriptions(tenant_id TEXT PRIMARY KEY REFERENCES tenants(id) ON DELETE CASCADE,plan_key TEXT NOT NULL DEFAULT 'free' CHECK(plan_key IN ('free','starter','growth','pro')),status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('trial','active','past_due','cancelled')),started_at TEXT NOT NULL DEFAULT(datetime('now')),renewal_date TEXT,updated_at TEXT NOT NULL DEFAULT(datetime('now')));
+CREATE INDEX IF NOT EXISTS idx_subscriptions_status ON tenant_subscriptions(status,plan_key);
