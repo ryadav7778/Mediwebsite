@@ -40,6 +40,40 @@ class MediWebsiteSchemaTests(unittest.TestCase):
         ):
             self.assertIn(table, names)
 
+    def test_all_four_storefront_themes_are_allowed(self):
+        self.db.execute(
+            "INSERT INTO tenants(id,name,slug,city,template_key) "
+            "VALUES('t3','Neighbourhood Pharmacy','neighbourhood-pharmacy','Bareilly','neighbourhood')"
+        )
+        value = self.db.execute(
+            "SELECT template_key FROM tenants WHERE id='t3'"
+        ).fetchone()[0]
+        self.assertEqual(value, "neighbourhood")
+
+    def test_existing_database_theme_migration_preserves_tenant_and_user(self):
+        old_schema = SCHEMA.read_text(encoding="utf-8").replace(
+            "('classic','modern','compact','neighbourhood')",
+            "('classic','modern','compact')",
+        )
+        db = sqlite3.connect(":memory:")
+        db.execute("PRAGMA foreign_keys = ON")
+        db.executescript(old_schema)
+        db.execute(
+            "INSERT INTO tenants(id,name,slug,city) VALUES('legacy','Legacy Pharmacy','legacy','Bareilly')"
+        )
+        db.execute(
+            "INSERT INTO users(id,email,password_salt,password_hash,role,tenant_id) "
+            "VALUES('legacy-user','legacy@example.test','salt','hash','client_admin','legacy')"
+        )
+        db.commit()
+        db.executescript((ROOT / "worker" / "migrations" / "0005_fourth_theme.sql").read_text(encoding="utf-8"))
+        db.execute(
+            "UPDATE tenants SET template_key='neighbourhood' WHERE id='legacy'"
+        )
+        self.assertEqual(db.execute("SELECT template_key FROM tenants WHERE id='legacy'").fetchone()[0], "neighbourhood")
+        self.assertEqual(db.execute("SELECT tenant_id FROM users WHERE id='legacy-user'").fetchone()[0], "legacy")
+        db.close()
+
     def test_tenant_scoped_catalogue_query(self):
         self.db.execute(
             "INSERT INTO medicines(id,tenant_id,name) VALUES"
