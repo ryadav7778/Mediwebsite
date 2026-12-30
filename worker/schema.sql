@@ -26,6 +26,9 @@ CREATE TABLE IF NOT EXISTS subscription_payments(id TEXT PRIMARY KEY,tenant_id T
 CREATE INDEX IF NOT EXISTS idx_subscription_payments_tenant ON subscription_payments(tenant_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_subscription_payments_status ON subscription_payments(status,created_at DESC);
 
-CREATE TABLE IF NOT EXISTS tenant_domains(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,domain TEXT NOT NULL UNIQUE COLLATE NOCASE,status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','verified','rejected')),review_note TEXT DEFAULT '',requested_by TEXT NOT NULL REFERENCES users(id),reviewed_by TEXT REFERENCES users(id),created_at TEXT NOT NULL DEFAULT(datetime('now')),reviewed_at TEXT);
+CREATE TABLE IF NOT EXISTS tenant_domains(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,domain TEXT NOT NULL UNIQUE COLLATE NOCASE,status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','verified','rejected')),review_note TEXT DEFAULT '',requested_by TEXT NOT NULL REFERENCES users(id),reviewed_by TEXT REFERENCES users(id),created_at TEXT NOT NULL DEFAULT(datetime('now')),reviewed_at TEXT,verification_token TEXT DEFAULT '',dns_verified_at TEXT);
 CREATE INDEX IF NOT EXISTS idx_tenant_domains_tenant ON tenant_domains(tenant_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_tenant_domains_status ON tenant_domains(status,created_at DESC);
+
+CREATE TABLE IF NOT EXISTS subscription_receipts(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,payment_id TEXT NOT NULL UNIQUE REFERENCES subscription_payments(id) ON DELETE CASCADE,receipt_number TEXT NOT NULL UNIQUE,amount_rupees REAL NOT NULL CHECK(amount_rupees>0),billing_cycle TEXT NOT NULL CHECK(billing_cycle IN ('monthly','yearly')),payment_mode TEXT NOT NULL,reference TEXT DEFAULT '',payment_date TEXT NOT NULL,issued_at TEXT NOT NULL DEFAULT(datetime('now')),issued_by TEXT REFERENCES users(id));
+CREATE INDEX IF NOT EXISTS idx_subscription_receipts_tenant ON subscription_receipts(tenant_id,issued_at DESC);
