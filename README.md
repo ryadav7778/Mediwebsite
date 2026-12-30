@@ -72,3 +72,11 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 - Live pharmacy pages create click-to-call and WhatsApp links from the pharmacy's saved contact number, plus Google Maps directions from the saved premises address and city. Missing contact details hide the relevant action rather than showing sample data.
 - Pharmacy description is displayed on the storefront when provided. Page title and meta description are updated from the live pharmacy profile for basic search sharing.
 - These are contact and discovery links only; online ordering, payment and delivery remain out of scope.
+
+
+## Custom domains and pharmacy subdomains
+- Each pharmacy can request up to three custom domains from its authenticated workspace. Requests are stored as pending until the Super Admin verifies DNS routing and domain ownership.
+- The Super Admin has a domain-review queue and can mark requests verified or rejected with a review note. Verified domains are resolved to the pharmacy tenant by the public API using the incoming Host header.
+- Platform subdomains use the `slug.<PLATFORM_DOMAIN>` pattern; set `PLATFORM_DOMAIN` to the actual platform base domain when Cloudflare is configured. The default code fallback is `mediwebsite.in`.
+- A verified custom domain can load the same pharmacy storefront without a query-string slug. The browser page uses `/api/public/site` and the Worker resolves the hostname.
+- Important infrastructure dependency: this code does not create DNS records, validate ownership automatically, or attach Cloudflare custom hostnames/routes. Those steps require the dedicated MediWebsite Cloudflare setup and must be completed before a requested domain can resolve publicly. No other Cloudflare Worker or Pages project should be modified.
