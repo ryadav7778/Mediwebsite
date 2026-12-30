@@ -47,6 +47,7 @@ Open index.html to explore the illustrative sample catalogue. Demo-only admin sc
 - Pharmacy document submission and Super Admin verification queue are implemented using HTTPS document links. Direct file upload/storage still requires the dedicated storage connection.
 - Pharmacy website QR-code generation and counter print view are implemented.
 - Batch editing is implemented. Public PTR/PTC is displayed for configured hospital/in-patient pharmacies when batch values are present.
-- Tenant-scoped audit history records profile, weekly stock, batch and document actions; Super Admin can review platform-wide events.\n- Weekly reminder notifications remain pending.
+- Tenant-scoped audit history records profile, weekly stock, batch and document actions; Super Admin can review platform-wide events.
+- Weekly reminder notifications remain pending.
 - No patient records should be stored. This product is a pharmacy catalogue/storefront, not an electronic medical record.
 - Do not claim pharmacy regulatory compliance until current requirements are verified from official sources.
