@@ -45,3 +45,41 @@ async function loadClientDomains(){const rows=$("#clientDomainRows");if(!rows||!
 $("#domainForm")?.addEventListener("submit",async e=>{e.preventDefault();const input=e.currentTarget.elements.namedItem("domain");try{const result=await api("/api/store/domains",{method:"POST",body:JSON.stringify({domain:input.value.trim()})});input.value="";$("#domainMessage").textContent="Add DNS TXT record: "+result.dnsRecord.name+" = "+result.dnsRecord.value+". After DNS propagates, Super Admin can verify ownership.";await loadClientDomains()}catch(x){$("#domainMessage").textContent=x.message}});
 
 $("#passwordForm")?.addEventListener("submit",async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.currentTarget));const message=$("#passwordMessage"),button=e.currentTarget.querySelector("button[type=submit]");button.disabled=true;try{await api("/api/account/password",{method:"POST",body:JSON.stringify(v)});message.textContent="Password changed. Please sign in again.";e.currentTarget.reset();setTimeout(()=>location.replace("auth.html"),900)}catch(x){message.textContent=x.message}finally{button.disabled=false}});
+
+
+/* Keep the pharmacy sidebar, URL hash and visible section in sync. */
+(function(){
+  const links=[...document.querySelectorAll('.sidebar a[href^="#"]')];
+  const sections=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+  function activate(id){
+    links.forEach(a=>{
+      const on=a.hash==="#"+id;
+      a.classList.toggle("active",on);
+      if(on)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");
+    });
+  }
+  function go(link){
+    const id=decodeURIComponent(link.hash.slice(1)),target=document.getElementById(id);
+    if(!target)return;
+    history.pushState(null,"","#"+encodeURIComponent(id));
+    activate(id);
+    target.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  links.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a)}));
+  function fromHash(){
+    const id=decodeURIComponent(location.hash.slice(1))||"overview";
+    const target=document.getElementById(id);
+    if(target){activate(id);target.scrollIntoView({block:"start"});}
+    else activate("overview");
+  }
+  window.addEventListener("hashchange",fromHash);
+  window.addEventListener("popstate",fromHash);
+  if("IntersectionObserver" in window){
+    const observer=new IntersectionObserver(entries=>{
+      const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+      if(visible)activate(visible.target.id);
+    },{rootMargin:"-18% 0px -68% 0px",threshold:[0,.1,.25,.5]});
+    sections.forEach(s=>observer.observe(s));
+  }
+  fromHash();
+})();
