@@ -91,13 +91,13 @@ test("Client Admin cannot download another tenant's document", async () => {
       };
     },
   });
-  const response = await worker.fetch(new Request("https://mediwebsite.test/api/documents/doc-beta/file", {
+  const response = await worker.fetch(new Request("https://mediwebsite.test/api/documents/11111111-1111-4111-8111-111111111111/file", {
     headers: { cookie: "mw_session=test-session" },
   }), { DB: env.DB, DOCUMENTS: { async get() { throw new Error("must not read another tenant's object"); } } });
   assert.equal(response.status, 403);
 });
 
 test("Client Admin cannot run Super Admin DNS ownership verification", async () => {
-  const { response } = await request("/api/domains/domain-id/check-dns", client, "POST");
+  const { response } = await request("/api/domains/22222222-2222-4222-8222-222222222222/check-dns", client, "POST");
   assert.equal(response.status, 403);
 });
