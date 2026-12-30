@@ -20,3 +20,6 @@ APP_ENV = "production"
 # binding = "DOCUMENTS"
 # bucket_name = "mediwebsite-private-documents"
 # Set with: npx wrangler secret put SETUP_SECRET
+
+[triggers]
+crons = ["30 3 * * 1"]
