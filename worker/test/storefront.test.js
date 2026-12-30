@@ -16,7 +16,7 @@ test("all four storefront themes are selectable in both admin workspaces and sty
   for (const key of ["classic", "modern", "compact", "neighbourhood"]) {
     assert.match(admin, new RegExp('value="' + key + '"'));
     assert.match(client, new RegExp('value="' + key + '"'));
-    if (key !== "classic") assert.match(css, new RegExp('data-template=' + key));
+    if (key !== "classic") assert.match(css, new RegExp('data-template=["\\\\]??' + key));
   }
 });
 
@@ -36,5 +36,9 @@ test("sample demo clearly labels its catalogue as illustrative and not for onlin
   const demo = await read("demo.html");
   assert.match(demo, /url=store\.html/);
   assert.match(demo, /redesigned pharmacy website demo/);
-  assert.doesNotMatch(demo, /Add to cart|Checkout|Place order/i);\n  const store = await read("store.html");\n  assert.match(store, /Medicine availability/);\n  assert.match(store, /Pharmacy information/);\n  assert.match(store, /id="pharmacistName"/);
+  assert.doesNotMatch(demo, /Add to cart|Checkout|Place order/i);
+  const store = await read("store.html");
+  assert.match(store, /Medicine availability/);
+  assert.match(store, /Pharmacy information/);
+  assert.match(store, /id="pharmacistName"/);
 });
