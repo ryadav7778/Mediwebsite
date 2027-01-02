@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { addBillingMonths, dateOk, renewalBaseDate, PLAN_LIMITS } from "../src/index.js";
+import { addBillingMonths, dateOk, renewalBaseDate, PLAN_LIMITS, PLAN_PRICES, priceBreakdown } from "../src/index.js";
 
 test("dateOk accepts real calendar dates only", () => {
   assert.equal(dateOk("2028-02-29"), true);
@@ -25,4 +25,11 @@ test("only paid monthly and yearly plans are configured", () => {
   assert.deepEqual(Object.keys(PLAN_LIMITS).sort(), ["monthly", "yearly"]);
   assert.equal(PLAN_LIMITS.monthly.medicines, 5000);
   assert.equal(PLAN_LIMITS.yearly.batches, 25000);
+});
+
+test("monthly and yearly subscription prices add 18 percent GST exactly", () => {
+  assert.deepEqual(priceBreakdown("monthly"), { base: 149, gstRate: 18, gst: 26.82, total: 175.82, currency: "INR" });
+  assert.deepEqual(priceBreakdown("yearly"), { base: 999, gstRate: 18, gst: 179.82, total: 1178.82, currency: "INR" });
+  assert.equal(PLAN_PRICES.monthly, 14900);
+  assert.equal(PLAN_PRICES.yearly, 99900);
 });
