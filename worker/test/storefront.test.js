@@ -37,7 +37,9 @@ test("self-service signup and pharmacy customer navigation are present", async (
   const signup = await read("signup.html");
   const js = await read("signup.js");
   const [worker, client] = await Promise.all([read("worker/src/index.js"), read("client.js")]);
-  assert.match(signup, /Admin email \/ username/);\n  assert.match(signup, /Email OTP/);\n  assert.match(signup, /No mobile OTP/);
+  assert.match(signup, /Admin email \/ username/);
+  assert.match(signup, /Email OTP/);
+  assert.match(signup, /No mobile OTP/);
   assert.match(signup, /Create account & continue/);
   assert.match(js, /\/api\/signup/);
   assert.match(signup, /name="pharmacyName"/);\n  assert.match(signup, /name="ownerName"/);\n  assert.match(signup, /name="phone"/);
