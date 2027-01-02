@@ -42,7 +42,9 @@ test("self-service signup and pharmacy customer navigation are present", async (
   assert.match(signup, /No mobile OTP/);
   assert.match(signup, /Create account & continue/);
   assert.match(js, /\/api\/signup/);
-  assert.match(signup, /name="pharmacyName"/);\n  assert.match(signup, /name="ownerName"/);\n  assert.match(signup, /name="phone"/);
+  assert.match(signup, /name="pharmacyName"/);
+  assert.match(signup, /name="ownerName"/);
+  assert.match(signup, /name="phone"/);
   assert.match(js, /signup\/send-otp/);
   assert.match(js, /signup\/verify-otp/);
   assert.match(worker, /signup_email_otps/);
