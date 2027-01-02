@@ -108,3 +108,13 @@ test("sample demo clearly labels its catalogue as illustrative and not for onlin
   assert.match(await read("demo.html"), /Open Neighbourhood preview/);
   assert.match(await read("app.js"), /host.endsWith\("\.workers\.dev"\)/);
 });
+
+test("new pharmacy accounts must activate a paid subscription before setup writes", async () => {
+  const [worker, client] = await Promise.all([read("worker/src/index.js"), read("client.js")]);
+  assert.match(worker, /PAYMENT_REQUIRED/);
+  assert.match(worker, /m!=="GET"&&m!=="HEAD"/);
+  assert.match(worker, /activeSubscription\(env,a\.tenant_id\)/);
+  assert.match(client, /function applyPaymentGate\(active\)/);
+  assert.match(client, /applyPaymentGate\(s\.status==="active"\)/);
+  assert.match(client, /Complete your Monthly or Yearly subscription payment/);
+});
